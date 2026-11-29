@@ -81,7 +81,9 @@ npx cap sync ios                   # 同步到 Xcode 專案
 
 ### 版本與建置
 
-- `MARKETING_VERSION` 在 `ios/App/App.xcodeproj/project.pbxproj`，手動改（目前 1.1）
+- `MARKETING_VERSION` 在 `ios/App/App.xcodeproj/project.pbxproj`，手動改（目前 1.2）
+- **版本號一旦被 Apple 核准就不能再上傳同號的 build**，要先升版號再建置
+- iOS 最低版本 15.0（Codemagic 用 `xcode: latest`，Xcode 27 起不收 14.0）
 - build 號由 Codemagic 自動抓 TestFlight 最新號 +1，不用手改
 - 推上 `main` 之後要**手動到 Codemagic 按建置**（push webhook 沒有生效）
 - 建置成功會自動上傳 TestFlight，內部測試群組「自己測試」
@@ -109,7 +111,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 ---
 
-## 廣告設計（1.1）
+## 廣告設計（1.1 起，已上線）
 
 - 提示：免費 3 次，用完看一段獎勵式廣告再換 3 次
 - 解鎖：第柒～拾匣（`nightmare` `haunt` `loop` `eighth`）看一段廣告永久開啟
@@ -119,9 +121,15 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 ---
 
-## 待辦（1.1 還缺）
+## 版本狀態
 
-- 9 支故事預告片 `v/{id}_trailer.mp4`
-- 各章節劇情短片 `v/{id}_ch1.mp4` 與音效
-- 素材到齊後：建 1.1 → TestFlight → Susan 試裝確認廣告正常 → 她說「送」才送審
-- 送審前要改 App Store Connect 的「App 隱私權」為有追蹤，並填廣告識別碼用途
+- 1.0：已上架
+- 1.1（build 4）：已上架，含 AdMob 獎勵式廣告、ATT；App Store Connect 的「App 隱私權」已宣告追蹤
+- 1.2：開發中。新封面 9 張、驚嚇圖 6 張、貳參伍三支預告片與驚嚇音效、iOS 15 最低版本
+
+## 待辦（1.2）
+
+- 剩下的預告片：肆 `wonders`、陸 `seventh`、柒 `nightmare`、捌 `haunt`、玖 `loop`、拾 `eighth`
+- Susan 用 Google Flow 生成，提示詞在 Claude Docs「謎匣 預告片 Google Flow 提示詞」
+- 有一個排程每隔一天中午 12:10 會產出下一個故事的提示詞
+- 素材到齊後：建 1.2 → TestFlight → Susan 試裝 → 她說「送」才送審
