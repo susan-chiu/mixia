@@ -155,9 +155,10 @@ nav svg{width:22px;height:22px}
 .vt{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px;animation:vtIn .35s ease}
 @keyframes vtIn{from{opacity:0}}
 .vt-in{position:relative;width:min(960px,100%)}
-.vt-in video{display:block;width:100%;aspect-ratio:480/268;border-radius:10px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.vt-in video{display:block;width:auto;max-width:100%;max-height:78vh;margin:0 auto;aspect-ratio:480/268;border-radius:10px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .vt-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;z-index:2}
 .vt-x svg{width:20px;height:20px}
+.vt-end[hidden]{display:none}
 .vt-end{position:absolute;inset:0;border-radius:10px;background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
 .vt-end b{font-size:22px;letter-spacing:.1em}
 .vt-go{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none}
@@ -212,11 +213,11 @@ const GAMES=[
   blurb:'每晚十一點，舊廣播室的收音機會收到一個女生的求救。她說她在 1996 年，而學校就快要消失了。',facts:'5 章 · 11 道謎題 · 2 種結局 · 約 60 分鐘',
   start:'開始收聽',cont:'繼續收聽',endings:['重逢','訊號'],
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#1a2030"/><rect x="52" y="16" width="40" height="46" fill="#121a2a" stroke="#33405a" stroke-width="3"/><circle cx="78" cy="30" r="7" fill="#ebe0c6" opacity=".6"/><rect x="14" y="78" width="76" height="44" rx="6" fill="#3b2a1f"/><rect x="22" y="86" width="60" height="14" rx="2" fill="#ebe0c6"/><rect x="50" y="86" width="2" height="14" fill="#ff5a4c"/><circle cx="76" cy="111" r="4" fill="#ff5a4c"/><text x="22" y="115" font-family="monospace" font-size="9" fill="#f2ab4c">96.3</text></svg>`},
- {id:'yunding',no:'貳',icon:'key',short:'雲頂旅社',title:'雲頂旅社住宿須知',tag:'規則怪談 · 恐怖 · 會死亡',fear:5,acc:'#ff5a4c',fg:'#ffffff',btnBg:'#b8322a',href:'g/yunding.html',save:'yunding',
+ {id:'yunding',no:'貳',icon:'key',short:'雲頂旅社',title:'雲頂旅社住宿須知',tag:'規則怪談 · 恐怖 · 會死亡',fear:5,acc:'#ff5a4c',fg:'#ffffff',btnBg:'#b8322a',href:'g/yunding.html',save:'yunding',video:'v/yunding_trailer.mp4',vlen:40,
   blurb:'颱風夜，全班被困在山上的老旅社。須知上有 9 條規則，其中幾條是假的。違反一條，就回不去了。',facts:'5 章 · 9 種死法 · 3 種結局 + 隱藏結局',
   start:'辦理入住',cont:'回到房間',endings:['全員生還','新的守夜人','獨自逃出','守夜人的名字'],hiddenEnding:'守夜人的名字',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0c0f16"/><rect width="104" height="70" fill="#141a26" opacity=".8"/><polygon points="10,120 10,58 52,30 94,58 94,120" fill="#1c222e"/><rect x="22" y="66" width="14" height="14" fill="#262f42"/><rect x="45" y="66" width="14" height="14" fill="#262f42"/><rect x="68" y="66" width="14" height="14" fill="#ff5a4c" opacity=".85"/><rect x="22" y="90" width="14" height="14" fill="#262f42"/><rect x="68" y="90" width="14" height="14" fill="#262f42"/><rect x="44" y="96" width="16" height="24" fill="#0c0f16"/><text x="52" y="20" font-family="serif" font-size="9" fill="#95a1b7" text-anchor="middle">雲頂旅社</text></svg>`},
- {id:'metro',no:'參',icon:'train',short:'末班捷運',title:'末班捷運',tag:'推理 · 辦案 · 不會死亡',fear:2,acc:'#2fb3a3',fg:'#04201c',href:'g/metro.html',save:'metro',
+ {id:'metro',no:'參',icon:'train',short:'末班捷運',title:'末班捷運',tag:'推理 · 辦案 · 不會死亡',fear:2,acc:'#2fb3a3',fg:'#04201c',href:'g/metro.html',save:'metro',video:'v/metro_trailer.mp4',vlen:48,
   blurb:'斷電四十秒，車廂裡少了一個人。列車停在隧道中央，沒有人下得了車。答案，還在這節車廂裡。',facts:'5 章 · 5 道推理 · 2 種結局 · 名偵探稱號',
   start:'刷卡進站',cont:'繼續辦案',endings:['末班車上的朋友','各自的終點','名偵探'],hiddenEnding:'名偵探',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0c1013"/><rect y="34" width="104" height="5" fill="#2fb3a3" opacity=".7"/><rect x="8" y="56" width="88" height="54" rx="8" fill="#22303a"/><rect x="16" y="64" width="22" height="18" rx="3" fill="#05080a"/><rect x="44" y="64" width="22" height="18" rx="3" fill="#05080a"/><rect x="72" y="64" width="16" height="18" rx="3" fill="#05080a"/><rect x="52" y="68" width="6" height="12" rx="2" fill="#f2b6c6" opacity=".9"/><rect x="8" y="94" width="88" height="4" fill="#2fb3a3"/><circle cx="90" cy="48" r="3" fill="#ff5a4c"/><text x="52" y="126" font-family="monospace" font-size="10" fill="#2fb3a3" text-anchor="middle">LAST 23:38</text></svg>`},
@@ -224,7 +225,7 @@ const GAMES=[
   blurb:'一夜之間，全校公告欄貼滿同一張紙：解開七大不可思議的人，可以實現一個願望。快被廢社的怪談研究社，決定一個一個查清楚。',facts:'5 章 · 6 道推理 · 2 種結局 · 王牌稱號',
   start:'加入怪談研究社',cont:'繼續調查',endings:['真相大白','我們的秘密','怪談社王牌'],hiddenEnding:'怪談社王牌',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#1d1a2a"/><rect x="14" y="20" width="76" height="92" fill="#5a4030"/><rect x="20" y="26" width="64" height="80" fill="#ece4cf"/><text x="52" y="40" font-family="serif" font-size="9" font-weight="700" fill="#2c2620" text-anchor="middle">七大不可思議</text>${[0,1,2,3,4,5].map(i=>`<rect x="26" y="${48+i*8}" width="${34+(i%3)*8}" height="3" fill="#2c2620" opacity=".55"/>`).join('')}<text x="26" y="101" font-family="serif" font-size="9" fill="#b8322a">七、？？？</text><circle cx="88" cy="22" r="4" fill="#b48ef0"/></svg>`},
- {id:'live',no:'伍',icon:'cam',short:'幽靈直播',title:'幽靈直播',tag:'網路懸疑 · 驚悚 · 高難度',fear:5,acc:'#ff3d7f',fg:'#ffffff',btnBg:'#c2245c',href:'g/live.html',save:'live',
+ {id:'live',no:'伍',icon:'cam',short:'幽靈直播',title:'幽靈直播',tag:'網路懸疑 · 驚悚 · 高難度',fear:5,acc:'#ff3d7f',fg:'#ffffff',btnBg:'#c2245c',href:'g/live.html',save:'live',video:'v/live_trailer.mp4',vlen:40,
   blurb:'你是夜探主播小夜的聊天室管理員。今晚她直播廢棄的星光樂園，聊天室裡有一個帳號，每次都比「現場」還早 10 秒。你保護的人，真的值得你相信嗎？',facts:'5 章 · 7 道謎題 · 6 種中斷 · 2 種結局 + 稱號 · 難度 ★★★★',
   start:'進入直播間',cont:'回到直播間',endings:['真相直播','沒播出的真相','神級管理員'],hiddenEnding:'神級管理員',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#120a18"/><circle cx="52" cy="62" r="30" fill="none" stroke="#3a2f58" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<circle cx="${(52+30*Math.cos(a)).toFixed(1)}" cy="${(62+30*Math.sin(a)).toFixed(1)}" r="4" fill="${i===3?'#ff3d7f':'#f6c35a'}" opacity="${i===3?1:.6}"/>`}).join('')}<path d="M40 120l12-58 12 58" stroke="#3a2f58" stroke-width="2" fill="none"/><rect x="8" y="10" width="30" height="12" rx="3" fill="#ff3d7f"/><text x="23" y="19" font-family="monospace" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">LIVE</text><text x="96" y="19" font-family="monospace" font-size="8" fill="#ebe0c6" text-anchor="end">6,230</text><rect x="8" y="100" width="56" height="9" rx="4" fill="#000" opacity=".55"/><text x="12" y="107" font-family="sans-serif" font-size="6.5" fill="#ff8ab0">小光_0817：不要去。</text></svg>`},
@@ -335,6 +336,7 @@ function playVideo(g){
   o.innerHTML=`<button class="vt-x" aria-label="關閉">${ico('x')}</button><div class="vt-in"><video playsinline controls autoplay preload="auto"></video><div class="vt-end" hidden><b></b><a class="vt-go">${ico('play')}<span></span></a><button class="vt-re">再看一次</button></div></div>`;
   document.body.appendChild(o);
   const v=o.querySelector('video'),end=o.querySelector('.vt-end'),go=o.querySelector('.vt-go');
+  v.addEventListener('loadedmetadata',()=>{if(v.videoWidth&&v.videoHeight)v.style.aspectRatio=v.videoWidth+'/'+v.videoHeight});
   v.src=g.video;end.querySelector('b').textContent='《'+g.title+'》';go.href=g.href;go.querySelector('span').textContent=g.start||'開始';
   if(g.btnBg)go.style.background=g.btnBg;go.style.color=g.fg||'#111';
   const close=()=>{v.pause();o.remove();document.removeEventListener('keydown',esc_)};
