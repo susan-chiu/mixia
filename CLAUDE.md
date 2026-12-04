@@ -129,8 +129,8 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 ## 待辦（1.2）
 
-- 已加入：陸 `seventh`、柒 `nightmare`、捌 `haunt`（2026-12-03，16:9 橫式 960×540）
-- 剩下的預告片：肆 `wonders`、玖 `loop`、拾 `eighth`
+- 已加入：陸 `seventh`、柒 `nightmare`、捌 `haunt`（2026-12-03）、玖 `loop`（12-04，暫缺鏡頭 6），皆 16:9 橫式 960×540
+- 剩下的預告片：肆 `wonders`、拾 `eighth`；玖等鏡頭 6 補進來
 - Susan 用 Google Flow 生成，提示詞在 Claude Docs「謎匣 預告片 Google Flow 提示詞」
 - 有一個排程每隔一天中午 12:10 會產出下一個故事的提示詞
 - 素材到齊後：建 1.2 → TestFlight → Susan 試裝 → 她說「送」才送審
