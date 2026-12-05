@@ -10,7 +10,10 @@
     ['wonders', '校園七大不可思議'], ['live', '幽靈直播'], ['seventh', '第七個人'],
     ['nightmare', '第零節'], ['haunt', '鬼屋客滿'], ['loop', '重來的星期五'], ['eighth', '第八節課']
   ];
-  var STORE = 'https://apps.apple.com/tw/app/id6832249694';
+  var C0 = window.Capacitor;
+  var ANDROID = !!(C0 && C0.getPlatform && C0.getPlatform() === 'android');
+  var STORE = ANDROID ? 'https://play.google.com/store/apps/details?id=tw.mixia.riddlebox'
+                      : 'https://apps.apple.com/tw/app/id6832249694';
   var me = -1;
   STORIES.forEach(function (s, i) { if (s[0] === id) me = i; });
   if (me < 0) return;
@@ -95,7 +98,7 @@
       x.fillText('我打開了這個抽屜。你敢一個人玩嗎？', 80, y);
       x.fillStyle = 'rgba(233,225,200,.2)'; x.fillRect(80, H - 190, W - 160, 2);
       x.fillStyle = 'rgba(233,225,200,.85)'; x.font = '500 36px ' + SANS;
-      x.fillText('App Store 搜尋「謎匣」', 80, H - 110);
+      x.fillText((ANDROID ? 'Google Play' : 'App Store') + ' 搜尋「謎匣」', 80, H - 110);
       return c.toDataURL('image/png');
     });
   }

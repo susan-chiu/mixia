@@ -28,7 +28,8 @@ scripts/
   prepare_www.py   web/ → www/，注入三支腳本、換掉 Google Fonts、加 iOS 觸控 CSS
   build_fonts.py   重新子集化字型
 ios/App/        Xcode 專案（Capacitor 7 + Swift Package Manager）
-codemagic.yaml  CI：建置 IPA 並上傳 TestFlight
+android/        Android 專案（Capacitor 7，targetSdk 36，2026-12-05 新增）
+codemagic.yaml  CI：ios-release 建 IPA 上 TestFlight；android-release 建已簽章 AAB
 store/          上架文案、審查備註、截圖
 ```
 
@@ -112,6 +113,17 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 加功能，不去改十個故事檔。新功能盡量維持這個做法，否則要改十個檔案。
 
 ---
+
+## Android 版（2026-12-05 開始）
+
+- 套件名稱 `tw.mixia.riddlebox`，Google Play 開發者帳號沿用潛境那個（個人帳號）
+- 個人帳號的新 App 要先跑**封閉測試：12 位以上測試者、連續 14 天**，才能申請正式版。做法照潛境的 `封閉測試招募.md`
+- 上傳金鑰 `mixia-upload-key.jks`（alias `mixia`）在 Susan 手上，Codemagic 參照名稱 `mixia_keystore`；金鑰不進版控
+- AdMob：Android 要另外在 AdMob 建一個 Android App，拿到 App ID 與兩個獎勵式廣告單元，放進 Codemagic 群組 `mixia_android_ads`
+  （`MIXIA_ADMOB_ANDROID_APP_ID` `MIXIA_ANDROID_HINT_ID` `MIXIA_ANDROID_UNLOCK_ID`）。沒設定時自動用 Google 測試 ID
+- `ads.js` 依平台選廣告單元；ATT 只在 iOS 問。`extras.js` 分享連結與分享卡文字依平台換成 Google Play
+- 圖示、啟動畫面由 iOS 的發光寶盒圖用 `@capacitor/assets` 產生（adaptive icon 背景色 #181f33）
+- 第一個 AAB 要手動上傳 Play Console；之後可接 Codemagic 自動上傳（需服務帳號 JSON）
 
 ## 廣告設計（1.1 起，已上線）
 

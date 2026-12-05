@@ -11,11 +11,20 @@
   var AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
   if (!native || !AdMob) return;
 
-  var LIVE_IDS = {
+  var platform = cap.getPlatform ? cap.getPlatform() : 'ios';
+  var IOS_IDS = {
     app:    'ca-app-pub-9380365042342904~6948564955',   // 寫在 Info.plist，這裡僅備註
     hint:   'ca-app-pub-9380365042342904/5617116071',   // Hint Reward
     unlock: 'ca-app-pub-9380365042342904/6677102219'    // Story Unlock
   };
+  // Android：正式廣告單元由 Codemagic 建置時寫進 window.MIXIA_ANDROID_ADS（android-ads.js）；
+  // 還沒有就用 Google 官方 Android 測試單元（不會有收益，但流程照常走完、照常放行）
+  var A = window.MIXIA_ANDROID_ADS || {};
+  var ANDROID_IDS = {
+    hint:   A.hint   || 'ca-app-pub-3940256099942544/5224354917',
+    unlock: A.unlock || 'ca-app-pub-3940256099942544/5224354917'
+  };
+  var LIVE_IDS = platform === 'android' ? ANDROID_IDS : IOS_IDS;
   var FREE_HINTS = 3, HINTS_PER_AD = 3;
   var LOCKED = { nightmare: '第零節', haunt: '鬼屋客滿', loop: '重來的星期五', eighth: '第八節課' };
   var K_CREDIT = 'mixia_hint_credits', K_ATT = 'mixia_att_asked', K_UNLOCK = 'mixia_unlock_';
@@ -41,7 +50,7 @@
   function init() {
     if (ready) return ready;
     ready = Promise.resolve()
-      .then(function () { return AdMob.trackingAuthorizationStatus ? AdMob.trackingAuthorizationStatus() : null; })
+      .then(function () { return platform === 'ios' && AdMob.trackingAuthorizationStatus ? AdMob.trackingAuthorizationStatus() : null; })
       .then(function (st) {
         if (st && st.status === 'notDetermined') {
           return explainATT().then(function () { return AdMob.requestTrackingAuthorization(); });

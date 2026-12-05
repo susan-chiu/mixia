@@ -80,3 +80,65 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # ──────────────────────────────────────────── Android：產出已簽章 AAB（上傳 Google Play）
+  # 第一次要在 Codemagic 設定：
+  #   Team settings → Code signing identities → Android keystores → 上傳 mixia-upload-key.jks，
+  #   Reference name 填 mixia_keystore（密碼、alias 照 Claude 給的金鑰說明填）
+  # AdMob Android 正式廣告（建好 AdMob 的 Android App 之後再做）：
+  #   Codemagic → 謎匣 → Environment variables 建群組 mixia_android_ads，放三個變數：
+  #     MIXIA_ADMOB_ANDROID_APP_ID、MIXIA_ANDROID_HINT_ID、MIXIA_ANDROID_UNLOCK_ID
+  #   再把下面 groups 那兩行取消註解。沒設定時一律用 Google 官方測試廣告（沒收益、流程照常放行）。
+  android-release:
+    name: 謎匣 Android（AAB）
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - mixia_keystore
+      # groups:
+      #   - mixia_android_ads
+      java: 21
+      node: 22
+      vars:
+        VERSION_NAME: 1.2.0
+        # Play Console 若手動上傳過版本，把這裡設成「上一個 versionCode」避免衝突
+        VERSION_CODE_OFFSET: 0
+    scripts:
+      - name: 安裝相依套件、整理網頁內容、同步到 Android 專案
+        script: |
+          npm ci || npm install
+          python3 scripts/prepare_www.py
+          npx cap sync android
+      - name: 設定 Android SDK 路徑與簽章
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          cat > android/keystore.properties <<PROPS
+          storeFile=$CM_KEYSTORE_PATH
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          keyPassword=$CM_KEY_PASSWORD
+          PROPS
+      - name: 建置 release AAB
+        script: |
+          VERSION_CODE=$((BUILD_NUMBER + VERSION_CODE_OFFSET))
+          echo "versionCode=$VERSION_CODE  versionName=$VERSION_NAME"
+          if [ -n "$MIXIA_ADMOB_ANDROID_APP_ID" ]; then ADS="-PadmobAppId=$MIXIA_ADMOB_ANDROID_APP_ID"; echo "AdMob：正式"; else ADS=""; echo "AdMob：Google 測試 ID"; fi
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease -PversionCode=$VERSION_CODE -PversionName=$VERSION_NAME $ADS
+      - name: 檢查 AAB（套件名稱、簽章）
+        script: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          ls -la $AAB
+          unzip -l $AAB | grep -q "base/manifest/AndroidManifest.xml" && echo "✓ AAB 結構正常"
+          jarsigner -verify $AAB >/dev/null && echo "✓ 已簽章" || { echo "✗ 沒有簽章"; exit 1; }
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      email:
+        recipients:
+          - yskyskygirl19830613@gmail.com
+        notify:
+          success: true
+          failure: true

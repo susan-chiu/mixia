@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">謎匣</string>
+    <string name="title_activity_main">謎匣</string>
+    <string name="package_name">tw.mixia.riddlebox</string>
+    <string name="custom_url_scheme">tw.mixia.riddlebox</string>
+</resources>

@@ -10,7 +10,25 @@
     "allowsLinkPreview": false
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 900, "backgroundColor": "#0b0d12", "showSpinner": false, "launchAutoHide": true },
-    "StatusBar": { "style": "DARK", "overlaysWebView": true }
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#0b0d12",
+      "showSpinner": false,
+      "launchAutoHide": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    }
+  },
+  "android": {
+    "buildOptions": {
+      "releaseType": "AAB"
+    },
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0b0d12",
+    "adjustMarginsForEdgeToEdge": "auto"
   }
 }
