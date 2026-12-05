@@ -20,6 +20,7 @@ shutil.copy(os.path.join(ROOT, 'app', 'native.js'), os.path.join(WWW, 'native.js
 shutil.copy(os.path.join(ROOT, 'app', 'ux.js'), os.path.join(WWW, 'ux.js'))
 shutil.copy(os.path.join(ROOT, 'app', 'ads.js'), os.path.join(WWW, 'ads.js'))
 shutil.copy(os.path.join(ROOT, 'app', 'art.js'), os.path.join(WWW, 'art.js'))
+shutil.copy(os.path.join(ROOT, 'app', 'extras.js'), os.path.join(WWW, 'extras.js'))
 
 n = 0
 for d, _, files in os.walk(WWW):
@@ -45,7 +46,7 @@ for d, _, files in os.walk(WWW):
             s = s.replace('</head>', f'<link rel="stylesheet" href="{rel}fonts/fonts.css">\n</head>', 1)
         # 音效與震動、體驗設定、廣告：要比遊戲程式更早載入
         if 'native.js' not in s:
-            s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + f'\n<script src="{rel}native.js"></script>\n<script src="{rel}ux.js"></script>\n<script src="{rel}ads.js"></script>\n<script src="{rel}art.js"></script>', s, count=1)
+            s = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + f'\n<script src="{rel}native.js"></script>\n<script src="{rel}ux.js"></script>\n<script src="{rel}ads.js"></script>\n<script src="{rel}art.js"></script>\n<script src="{rel}extras.js"></script>', s, count=1)
         if 'id="ios-app"' not in s:
             s = re.sub(r'</head>', APP_CSS + '\n</head>', s, count=1)
             open(p, 'w', encoding='utf8').write(s)

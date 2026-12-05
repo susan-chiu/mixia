@@ -18,10 +18,12 @@ web/            App 的全部內容（會被 prepare_www.py 複製成 www/）
   g/*.html      十個故事，每個都是獨立的單檔 HTML，自帶劇本與解謎邏輯
   v/            影片與圖片素材（{id}_poster.jpg、{id}_scare.jpg、1996_*.mp4）
   fonts/        子集化過的 woff2（只含遊戲裡出現過的字）
-app/            只會注入 App、網頁版不載入的三支腳本
+app/            只會注入 App、網頁版不載入的腳本（prepare_www.py 負責注入）
   native.js     音效（iOS audio session）與震動。不要把廣告寫進來。
   ux.js         設定（驚嚇強度、震動、字級、放慢計時）、新手導覽、localStorage 備份
   ads.js        AdMob 獎勵式廣告
+  art.js        故事內場景背景、角色頭像換成 AI 圖（依 ART 清單）
+  extras.js     破關畫面的「打開下一個抽屜」推薦與「分享給朋友」
 scripts/
   prepare_www.py   web/ → www/，注入三支腳本、換掉 Google Fonts、加 iOS 觸控 CSS
   build_fonts.py   重新子集化字型
@@ -129,6 +131,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 ## 待辦（1.2）
 
+- 預告片壓縮：960×540、x264 CRF 28 preset slow、AAC 96k（12/05 起，比 CRF 25 小約 35%，畫質看不出差別）
 - 已加入：陸 `seventh`、柒 `nightmare`、捌 `haunt`（2026-12-03）、玖 `loop`（12-04，暫缺鏡頭 6），皆 16:9 橫式 960×540
 - 剩下的預告片：肆 `wonders`、拾 `eighth`；玖等鏡頭 6 補進來
 - 故事內圖片（場景背景、角色頭像、劇情照片）：`app/art.js` 依 ART 清單把圖疊上去，圖放 `web/v/art/`。
