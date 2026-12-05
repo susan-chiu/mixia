@@ -14,6 +14,10 @@
     metro: {
       bg: ['station', 'car', 'stopped', 'dark', 'cab'],
       face: ['rt', 'chou', 'hao', 'ama', 'kevin', 'hat', 'hat2', 'cond', 'worker']
+    },
+    wonders: {
+      bg: ['corridor', 'club', 'music', 'stairs', 'art', 'toilet', 'library', 'lab'],
+      face: ['an', 'qq', 'dm', 'lin', 'hsu']
     }
   };
   var a = ART[id];
