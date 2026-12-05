@@ -10,6 +10,10 @@
     yunding: {
       bg: ['bus', 'lobby', 'room', 'corridor', 'redvest', 'basement', 'floor4', 'exit'],
       face: ['xk', 'yq', 'teacher', 'driver']
+    },
+    metro: {
+      bg: ['station', 'car', 'stopped', 'dark', 'cab'],
+      face: ['rt', 'chou', 'hao', 'ama', 'kevin', 'hat', 'hat2', 'cond', 'worker']
     }
   };
   var a = ART[id];
