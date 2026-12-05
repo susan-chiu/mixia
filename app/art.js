@@ -18,6 +18,10 @@
     wonders: {
       bg: ['corridor', 'club', 'music', 'stairs', 'art', 'toilet', 'library', 'lab'],
       face: ['an', 'qq', 'dm', 'lin', 'hsu']
+    },
+    live: {
+      bg: ['room', 'gate', 'carousel', 'haunted', 'staff', 'wheel'],
+      face: ['yoru', 'xg2', 'bao']
     }
   };
   var a = ART[id];
