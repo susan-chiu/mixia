@@ -24,6 +24,7 @@ app/            只會注入 App、網頁版不載入的腳本（prepare_www.py 
   ads.js        AdMob 獎勵式廣告
   art.js        故事內場景背景、角色頭像換成 AI 圖（依 ART 清單）
   extras.js     破關畫面的「打開下一個抽屜」推薦與「分享給朋友」
+  android.js    Android 返回鍵：先關視窗、故事裡回首頁、首頁縮到背景
 scripts/
   prepare_www.py   web/ → www/，注入三支腳本、換掉 Google Fonts、加 iOS 觸控 CSS
   build_fonts.py   重新子集化字型
