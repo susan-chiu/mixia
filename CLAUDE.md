@@ -148,7 +148,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 - 已加入：陸 `seventh`、柒 `nightmare`、捌 `haunt`（2026-12-03）、玖 `loop`（12-04，暫缺鏡頭 6），皆 16:9 橫式 960×540
 - 剩下的預告片：肆 `wonders`、拾 `eighth`；玖等鏡頭 6 補進來
 - 故事內圖片（場景背景、角色頭像、劇情照片）：`app/art.js` 依 ART 清單把圖疊上去，圖放 `web/v/art/`。
-  已完成：貳 `yunding`（8 背景＋4 頭像）、參 `metro`（5 背景＋9 頭像）、肆 `wonders`（8 背景＋5 頭像）、伍 `live`（6 背景＋3 頭像）、陸 `seventh`（6 背景＋6 頭像＋5 照片；阿傑 jie 沒有台詞所以頭像不會出現），12/05，皆橫式 1200×900。其餘故事等 Susan 生成，每個故事一個 zip 交來。
+  已完成：貳 `yunding`（8 背景＋4 頭像）、參 `metro`（5 背景＋9 頭像）、肆 `wonders`（8 背景＋5 頭像）、伍 `live`（6 背景＋3 頭像）、陸 `seventh`（6 背景＋6 頭像＋5 照片；阿傑 jie 沒有台詞所以頭像不會出現）、柒 `nightmare`（6 背景＋2 頭像＋5 夢日記照片），12/05，皆橫式 1200×900。其餘故事等 Susan 生成，每個故事一個 zip 交來。
   背景改用 3:4 直式；頭像壓到 256×256。角色長相以 Claude Docs「謎匣 角色設定表」為準，故事之間不混用參考圖。
   劇情照片：art.js 的 ART.{id}.photo 登記；包 renderPhoto（拍照當下拍立得）、#ph 放大謎題（#zoom 上方加 #artZoom）、
   相簿清單 li（依 .ts 時間＋b 名稱對 PHOTOS 找 id）三處都換。照片存 1000×750。

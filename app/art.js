@@ -27,6 +27,11 @@
       bg: ['trail', 'fog', 'hut', 'window', 'stream', 'ridge'],
       face: ['zhe', 'zhe2', 'mi', 'hu', 'ting', 'jie'],
       photo: ['ph1', 'ph2', 'ph3', 'ph4', 'ph5']
+    },
+    nightmare: {
+      bg: ['desk', 'classroom', 'stairs', 'nurse', 'bedroom', 'mirror'],
+      face: ['xj', 'mom'],
+      photo: ['b1', 'b2', 'b3', 'b4', 'b5']
     }
   };
   var a = ART[id];
