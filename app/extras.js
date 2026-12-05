@@ -34,6 +34,10 @@
     '.mx-more .mx-rec{font-size:14px;line-height:1.6;color:var(--muted,#9aa)}' +
     '.mx-more .mx-rec b{color:var(--text,#eee)}' +
     '.mx-more .row{display:flex;gap:10px;flex-wrap:wrap}' +
+    '.mx-card-ov{position:fixed;inset:0;z-index:98;background:rgba(5,5,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}' +
+    '.mx-card-ov img{max-width:100%;max-height:70vh;border-radius:12px;-webkit-touch-callout:default!important}' +
+    '.mx-card-ov p{color:#bbb;font-size:14px;margin:0}' +
+    '.mx-card-ov .row{display:flex;gap:10px}' +
     '.mx-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,20,24,.95);color:#eee;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99}';
   document.head.appendChild(css);
 
@@ -42,16 +46,103 @@
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200);
   }
 
-  function share(ending) {
-    var text = '我在《謎匣》破了《' + STORIES[me][1] + '》' + (ending ? '，拿到結局「' + ending + '」' : '') + '。你敢一個人玩嗎？';
-    if (navigator.share) {
-      navigator.share({ title: '謎匣', text: text, url: STORE }).catch(function () {});
-      return;
+  var NO = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾'];
+
+  function loadImg(src) {
+    return new Promise(function (ok, bad) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = bad; i.src = src; });
+  }
+  function wrapLines(ctx, text, max) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var t = line + text[i];
+      if (ctx.measureText(t).width > max && line) { out.push(line); line = text[i]; } else line = t;
     }
+    if (line) out.push(line);
+    return out;
+  }
+  // 結局分享卡：1080×1920（IG 限動比例），用該故事的封面當底，不放劇情真相
+  function makeCard(ending) {
+    var W = 1080, H = 1920, SERIF = '"Noto Serif TC", serif', SANS = '"Noto Sans TC", sans-serif';
+    var fonts = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load('900 96px "Noto Serif TC"'), document.fonts.load('600 48px "Noto Serif TC"'),
+      document.fonts.load('500 40px "Noto Sans TC"')]).catch(function () {}) : Promise.resolve();
+    return Promise.all([loadImg('../v/' + id + '_poster.jpg').catch(function () { return null; }), fonts]).then(function (r) {
+      var img = r[0], c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d');
+      x.fillStyle = '#0a0a0d'; x.fillRect(0, 0, W, H);
+      if (img) {
+        var ph = 1440, sc = Math.max(W / img.width, ph / img.height), w = img.width * sc, h = img.height * sc;
+        x.drawImage(img, (W - w) / 2, 0, w, h);
+      }
+      var g = x.createLinearGradient(0, 700, 0, 1380);
+      g.addColorStop(0, 'rgba(10,10,13,0)'); g.addColorStop(1, 'rgba(10,10,13,1)');
+      x.fillStyle = g; x.fillRect(0, 700, W, H - 700);
+      var tg = x.createLinearGradient(0, 0, 0, 260);
+      tg.addColorStop(0, 'rgba(10,10,13,.75)'); tg.addColorStop(1, 'rgba(10,10,13,0)');
+      x.fillStyle = tg; x.fillRect(0, 0, W, 260);
+      x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+      x.fillStyle = '#e9e1c8'; x.font = '900 56px ' + SERIF; x.fillText('謎匣', 80, 140);
+      x.fillStyle = 'rgba(233,225,200,.6)'; x.font = '500 30px ' + SANS; x.fillText('十個抽屜，十個恐怖解謎故事', 80, 192);
+      var y = 1300;
+      x.fillStyle = '#d9a441'; x.font = '600 40px ' + SERIF; x.fillText('第' + NO[me] + '匣', 80, y);
+      y += 120; x.fillStyle = '#f2ecdc'; x.font = '900 96px ' + SERIF;
+      wrapLines(x, '《' + STORIES[me][1] + '》', W - 160).forEach(function (l) { x.fillText(l, 70, y); y += 118; });
+      if (ending) {
+        y += 10; x.fillStyle = '#e9e1c8'; x.font = '600 52px ' + SERIF;
+        wrapLines(x, '結局 · ' + ending, W - 160).forEach(function (l) { x.fillText(l, 80, y); y += 70; });
+      }
+      y += 30; x.fillStyle = 'rgba(233,225,200,.75)'; x.font = '500 40px ' + SANS;
+      x.fillText('我打開了這個抽屜。你敢一個人玩嗎？', 80, y);
+      x.fillStyle = 'rgba(233,225,200,.2)'; x.fillRect(80, H - 190, W - 160, 2);
+      x.fillStyle = 'rgba(233,225,200,.85)'; x.font = '500 36px ' + SANS;
+      x.fillText('App Store 搜尋「謎匣」', 80, H - 110);
+      return c.toDataURL('image/png');
+    });
+  }
+
+  function shareText(ending) {
+    return '我在《謎匣》破了《' + STORIES[me][1] + '》' + (ending ? '，拿到結局「' + ending + '」' : '') + '。你敢一個人玩嗎？';
+  }
+  function textShare(ending) {
+    var text = shareText(ending);
+    if (navigator.share) { navigator.share({ title: '謎匣', text: text, url: STORE }).catch(function () {}); return; }
     var all = text + ' ' + STORE;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(all).then(function () { toast('已複製，貼給朋友就好'); }, function () { toast(all); });
     } else toast(all);
+  }
+  function showCard(url, ending) {
+    var ov = document.createElement('div');
+    ov.className = 'mx-card-ov';
+    ov.innerHTML = '<img alt="結局分享卡" src="' + url + '"><p>長按圖片就能存下來</p>' +
+      '<div class="row"><button class="btn" type="button" data-c="text">改傳文字</button><button class="btn ghost" type="button" data-c="close">關閉</button></div>';
+    ov.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === 'text') textShare(ending);
+      ov.remove();
+    });
+    document.body.appendChild(ov);
+  }
+  var busy = false;
+  function share(ending) {
+    if (busy) return; busy = true;
+    var done = function () { busy = false; };
+    var C = window.Capacitor, P = C && C.Plugins;
+    var native = !!(C && C.isNativePlatform && C.isNativePlatform() && P && P.Share && P.Filesystem);
+    makeCard(ending).then(function (url) {
+      if (native) {
+        return P.Filesystem.writeFile({ path: 'mixia_share.png', data: url.split(',')[1], directory: 'CACHE' })
+          .then(function (r) { return P.Share.share({ title: '謎匣', text: shareText(ending) + ' ' + STORE, files: [r.uri], dialogTitle: '分享結局' }); })
+          .catch(function (e) { if (!/cancel/i.test(String(e && (e.message || e)))) textShare(ending); });
+      }
+      return fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
+        var f = new File([b], 'mixia.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          return navigator.share({ files: [f], text: shareText(ending) + ' ' + STORE }).catch(function () {});
+        }
+        showCard(url, ending);
+      });
+    }).catch(function () { textShare(ending); }).then(done, done);
   }
 
   function decorate(card) {

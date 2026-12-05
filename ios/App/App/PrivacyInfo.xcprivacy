@@ -6,6 +6,8 @@
   ・1.1 起加入 Google AdMob 獎勵式廣告：經使用者同意（ATT）後使用廣告識別碼，
     並由 Google 收集粗略位置、廣告資料與互動資料，用於第三方廣告。
     Google Mobile Ads SDK 另有自帶的隱私 manifest。
+  ・1.2 起：結局分享卡先暫存在 App 自己的快取資料夾再交給系統分享（@capacitor/filesystem），
+    只讀寫 App 容器內的檔案，故宣告 FileTimestamp C617.1。
 -->
 <plist version="1.0">
 <dict>
@@ -69,6 +71,15 @@
 		</dict>
 	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
