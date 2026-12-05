@@ -10,8 +10,8 @@ android {
         // Codemagic 用 -PversionCode／-PversionName 覆寫；本機建置用預設值
         versionCode Integer.parseInt((project.findProperty('versionCode') ?: '1').toString())
         versionName((project.findProperty('versionName') ?: '1.2.0').toString())
-        // AdMob Android App ID：Codemagic 用 -PadmobAppId 帶入正式值；沒帶就用 Google 官方測試 ID（不會有收益、也不會被停權）
-        manifestPlaceholders = [admobAppId: (project.findProperty('admobAppId') ?: 'ca-app-pub-3940256099942544~3347511713').toString()]
+        // AdMob Android App ID（謎匣 Android）；可用 -PadmobAppId 覆寫
+        manifestPlaceholders = [admobAppId: (project.findProperty('admobAppId') ?: 'ca-app-pub-9380365042342904~5778849287').toString()]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

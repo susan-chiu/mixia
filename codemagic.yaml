@@ -85,10 +85,7 @@ workflows:
   # 第一次要在 Codemagic 設定：
   #   Team settings → Code signing identities → Android keystores → 上傳 mixia-upload-key.jks，
   #   Reference name 填 mixia_keystore（密碼、alias 照 Claude 給的金鑰說明填）
-  # AdMob Android 正式廣告（建好 AdMob 的 Android App 之後再做）：
-  #   Codemagic → 謎匣 → Environment variables 建群組 mixia_android_ads，放三個變數：
-  #     MIXIA_ADMOB_ANDROID_APP_ID、MIXIA_ANDROID_HINT_ID、MIXIA_ANDROID_UNLOCK_ID
-  #   再把下面 groups 那兩行取消註解。沒設定時一律用 Google 官方測試廣告（沒收益、流程照常放行）。
+  # AdMob Android 的 App ID 與廣告單元已寫在程式裡（android/app/build.gradle、app/ads.js），不用另外設定。
   android-release:
     name: 謎匣 Android（AAB）
     instance_type: mac_mini_m2
@@ -96,8 +93,6 @@ workflows:
     environment:
       android_signing:
         - mixia_keystore
-      # groups:
-      #   - mixia_android_ads
       java: 21
       node: 22
       vars:

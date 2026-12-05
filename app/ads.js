@@ -17,12 +17,12 @@
     hint:   'ca-app-pub-9380365042342904/5617116071',   // Hint Reward
     unlock: 'ca-app-pub-9380365042342904/6677102219'    // Story Unlock
   };
-  // Android：正式廣告單元由 Codemagic 建置時寫進 window.MIXIA_ANDROID_ADS（android-ads.js）；
-  // 還沒有就用 Google 官方 Android 測試單元（不會有收益，但流程照常走完、照常放行）
+  // Android（AdMob 的「謎匣 Android」App，2026-12-05 建立）。window.MIXIA_ANDROID_ADS 可覆寫（測試用）
   var A = window.MIXIA_ANDROID_ADS || {};
   var ANDROID_IDS = {
-    hint:   A.hint   || 'ca-app-pub-3940256099942544/5224354917',
-    unlock: A.unlock || 'ca-app-pub-3940256099942544/5224354917'
+    app:    'ca-app-pub-9380365042342904~5778849287',   // 寫在 android/app/build.gradle，這裡僅備註
+    hint:   A.hint   || 'ca-app-pub-9380365042342904/4465767614',   // Hint Reward
+    unlock: A.unlock || 'ca-app-pub-9380365042342904/6221702414'    // Story Unlock
   };
   var LIVE_IDS = platform === 'android' ? ANDROID_IDS : IOS_IDS;
   var FREE_HINTS = 3, HINTS_PER_AD = 3;

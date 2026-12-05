@@ -119,8 +119,9 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 - 套件名稱 `tw.mixia.riddlebox`，Google Play 開發者帳號沿用潛境那個（個人帳號）
 - 個人帳號的新 App 要先跑**封閉測試：12 位以上測試者、連續 14 天**，才能申請正式版。做法照潛境的 `封閉測試招募.md`
 - 上傳金鑰 `mixia-upload-key.jks`（alias `mixia`）在 Susan 手上，Codemagic 參照名稱 `mixia_keystore`；金鑰不進版控
-- AdMob：Android 要另外在 AdMob 建一個 Android App，拿到 App ID 與兩個獎勵式廣告單元，放進 Codemagic 群組 `mixia_android_ads`
-  （`MIXIA_ADMOB_ANDROID_APP_ID` `MIXIA_ANDROID_HINT_ID` `MIXIA_ANDROID_UNLOCK_ID`）。沒設定時自動用 Google 測試 ID
+- AdMob Android（12/05 建立）：App ID `ca-app-pub-9380365042342904~5778849287`、
+  Hint Reward `ca-app-pub-9380365042342904/4465767614`、Story Unlock `ca-app-pub-9380365042342904/6221702414`，
+  已寫在 build.gradle 與 ads.js。AdMob 要等 Play 上架並連結商店後才會解除「廣告放送受限」
 - `ads.js` 依平台選廣告單元；ATT 只在 iOS 問。`extras.js` 分享連結與分享卡文字依平台換成 Google Play
 - 圖示、啟動畫面由 iOS 的發光寶盒圖用 `@capacitor/assets` 產生（adaptive icon 背景色 #181f33）
 - 第一個 AAB 要手動上傳 Play Console；之後可接 Codemagic 自動上傳（需服務帳號 JSON）
