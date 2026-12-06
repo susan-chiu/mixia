@@ -93,7 +93,8 @@
 
   function start() {
     if (isHome) {
-      setTimeout(function () { sync(true); }, 3000);
+      // 有新成就才登入，新玩家第一次開 App 不會先跳 Game Center 登入畫面
+      setTimeout(function () { sync(false); }, 3000);
       var m = document.getElementById('main');
       if (m) { new MutationObserver(addButton).observe(m, { childList: true }); addButton(); }
     } else {

@@ -19,6 +19,7 @@ No login, account or sample files are required.
 - The share button on a story's ending screen creates an ending image and opens the standard iOS share sheet (Capacitor Share and Filesystem plugins). Photo library access is used only if the user chooses "Save Image" there.
 - Game Center (optional): achievements for finishing stories and collecting endings. The game is fully playable without signing in to Game Center.
 - Local notifications (optional, opt-in): after the player finishes a story, the app asks once whether they want an occasional evening reminder (9:30 pm, only if the app has not been opened for a few days). It can be turned off in Settings (設定 › 晚上提醒). Notifications are scheduled on the device; no server or push service is used.
+- Read-aloud (optional): story lines can be read aloud with the device's built-in text-to-speech; nothing is sent off the device.
 - In-app rating: the standard system review prompt (SKStoreReviewController) may appear after finishing a story, at most once every 60 days.
 - No login, server, analytics, payment or AI service is used. All stories, images, audio and videos are bundled in the app. Fonts are bundled under the SIL Open Font License. Game progress is stored only on the device.
 

@@ -24,8 +24,12 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin, GKGameCenterControll
                 call.resolve(["authenticated": true])
                 return
             }
+            // 已經問過一次（玩家取消或沒登入 Game Center）就不再跳登入畫面，直接回報沒登入
+            if self.handlerSet {
+                call.resolve(["authenticated": false])
+                return
+            }
             self.waiting.append(call)
-            if self.handlerSet { return }
             self.handlerSet = true
             player.authenticateHandler = { [weak self] viewController, _ in
                 guard let self = self else { return }

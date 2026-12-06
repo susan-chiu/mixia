@@ -143,6 +143,21 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px 20px;d
 .item.lock{color:var(--muted)}
 .item small{font-size:12px;color:var(--muted)}
 .item.clue{flex-wrap:wrap}
+.st-rank{text-align:center;padding:18px 12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.st-rank small{display:block;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.st-rank b{display:block;font-family:var(--f-display);font-weight:900;font-size:28px;letter-spacing:.12em;color:var(--amber);margin:6px 0 4px;text-shadow:0 0 16px rgba(242,171,76,.35)}
+.st-rank span{font-size:13px;color:var(--muted)}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.st-tile{background:var(--wall);border-radius:12px;padding:12px 14px}
+.st-tile b{display:block;font-family:var(--f-mono);font-size:24px;color:var(--paper);white-space:nowrap}
+.st-tile b small{font-family:var(--f-body,inherit);font-size:13px;color:var(--muted);margin:0 3px 0 2px}
+.st-tile span{font-size:12px;color:var(--muted)}
+.st-worst{margin-top:10px;background:var(--wall);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
+.st-worst small{display:block;font-size:12px;color:var(--muted)}
+.st-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.st-row i{display:block;height:6px;border-radius:3px;background:#241f33;overflow:hidden}
+.st-row i em{display:block;height:100%;border-radius:3px}
+.st-row small{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:52px;text-align:right}
 .item.clue details{flex-basis:100%;font-size:13px;color:#b9b0cc;margin-top:2px}
 .item.clue summary{cursor:pointer;list-style:none;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;min-height:28px}
 .item.clue summary::-webkit-details-marker{display:none}
@@ -155,7 +170,7 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px 20px;d
 .chip{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .intro{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px;margin:16px 0 0}
 
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #241f33;background:#09070e;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #241f33;background:#09070e;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{position:relative;background:transparent;border:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px}
 nav button[aria-selected=true]{color:var(--amber)}
 nav button[aria-selected=true]::before{content:"";position:absolute;top:0;width:24px;height:2px;border-radius:2px;background:var(--amber);box-shadow:0 0 10px var(--amber)}
@@ -184,6 +199,7 @@ nav svg{width:22px;height:22px}
     <button role="tab" data-tab="box" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 12h18M10 8.5h4M10 15.5h4"/></svg>謎匣</button>
     <button role="tab" data-tab="endings" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>結局收藏</button>
     <button role="tab" data-tab="deaths" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8c0 3 1.6 5 3.5 6v3h9v-3c1.9-1 3.5-3 3.5-6a8 8 0 0 0-8-8z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/></svg>死亡圖鑑</button>
+    <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>我的紀錄</button>
   </nav>
 </div>
 <div class="grainAll" aria-hidden="true"></div>
@@ -430,11 +446,34 @@ function deathsView(){
     :`<div class="item lock"><span>${ico('lock')}？？？</span><small>${hint}</small></div>`).join('')}</div></section>`}).join('')}</div>`;
 }
 
+function fmtTime(sec){if(!sec)return '0 分';const h=Math.floor(sec/3600),m=Math.round(sec%3600/60);return h?`${h} 小時 ${m} 分`:`${Math.max(1,m)} 分`}
+function statsView(){
+  const st=ls('mixia_stats')||{},time=st.time||{},dc=st.deaths||{},hc=st.hints||{},by=st.deathBy||{};
+  const ends=ls('mixia_endings')||{},live=GAMES.filter(g=>!g.locked);
+  const totalEnd=live.reduce((a,g)=>a+g.endings.length,0),gotEnd=live.reduce((a,g)=>a+g.endings.filter(e=>(ends[g.id]||[]).includes(e)).length,0);
+  const cleared=live.filter(g=>(ends[g.id]||[]).length).length;
+  const sum=o=>Object.values(o).reduce((a,b)=>a+(+b||0),0);
+  const yd=ls('yunding_dex')||[],dall=ls('mixia_deaths')||{};
+  const dTot=Object.keys(DEATH_NAMES).length+Object.values(GAME_DEATHS).reduce((a,l)=>a+l.length,0);
+  const dGot=yd.length+Object.keys(GAME_DEATHS).reduce((a,k)=>a+(dall[k]||[]).filter(x=>GAME_DEATHS[k].some(d=>d[0]===x)).length,0);
+  const rank=gotEnd>=totalEnd?['謎匣的主人','每一個結局，你都看過了。']:cleared>=10?['十匣之主','十個抽屜，全部打開。']:cleared>=7?['謎匣常客','抽屜裡的東西，開始認得你了。']:cleared>=4?['怪談調查員','你已經知道，有些規則是假的。']:cleared>=1?['抽屜學徒','你打開了第一個抽屜。']:['剛拿到鑰匙的人','第一個抽屜，正在等你。'];
+  let worst='';const wk=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
+  if(wk){const [gid,did]=wk.split(':'),g=GAMES.find(x=>x.id===gid);let name=did;
+    if(gid==='yunding'&&DEATH_NAMES[did])name=DEATH_NAMES[did];else{const f=(GAME_DEATHS[gid]||[]).find(d=>d[0]===did);if(f)name=f[1]}
+    if(g)worst=`<div class="st-worst"><small>最常死在</small>第${g.no}匣《${esc(g.title)}》的「<b style="color:#ff8a8a">${esc(name)}</b>」，${by[wk]} 次。</div>`}
+  const maxT=Math.max(1,...live.map(g=>time[g.id]||0));
+  const rows=live.map(g=>{const t=time[g.id]||0;return `<div class="st-row"><span style="color:${g.acc}">${g.no}</span><i><em style="width:${Math.round(t/maxT*100)}%;background:${g.acc}"></em></i><small>${t?fmtTime(t):'—'}</small></div>`}).join('');
+  return `<p class="intro">${ico('trophy')}<span>你在謎匣裡留下的痕跡。只存在這支手機裡。</span></p>
+  <div class="list"><div class="st-rank"><small>你的稱號</small><b>${rank[0]}</b><span>${rank[1]}</span></div>
+  <div class="st-grid"><div class="st-tile"><b>${(t=>{const h=Math.floor(t/3600),m=Math.round(t%3600/60);return h?`${h}<small>小時</small>${m}<small>分</small>`:`${t?Math.max(1,m):0}<small>分</small>`})(sum(time))}</b><span>總遊玩時間</span></div><div class="st-tile"><b>${gotEnd}<span style="font-size:14px"> / ${totalEnd}</span></b><span>收集的結局</span></div>
+  <div class="st-tile"><b>${sum(dc)}</b><span>死亡次數（圖鑑 ${dGot} / ${dTot}）</span></div><div class="st-tile"><b>${sum(hc)}</b><span>看過的提示</span></div></div>${worst}
+  <section class="sec" style="margin-top:10px"><h3>${ico('clock')}<span style="color:var(--paper)">每個抽屜待了多久</span></h3>${rows}</section></div>`;
+}
 let genTimer=0;
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   const m=document.getElementById('main');
-  m.innerHTML=hero()+(tab==='box'?boxView():tab==='endings'?endingsView():deathsView());
+  m.innerHTML=hero()+(tab==='box'?boxView():tab==='endings'?endingsView():tab==='stats'?statsView():deathsView());
   m.scrollTop=0;
   drawFog(document.getElementById('fog'));
   document.getElementById('snd').onclick=()=>{amb.toggle();render()};
