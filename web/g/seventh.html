@@ -415,6 +415,7 @@ const SCRIPT=[
  {t:'say',who:'mi',f:'h',text:'阿安，打賭喔：誰先看到鬼湖，誰請珍奶！'},
  {t:'say',who:'ting',f:'t',text:'我阿嬤說，在山上聽到有人叫你的名字，千萬不要回答。那是魔神仔。'},
  {t:'say',who:'hu',f:'h',text:'哈哈雅婷你很迷信欸！魔神仔要是出來，我第一個請他吃乖乖。'},
+ {t:'say',who:'jie',text:'（推了推眼鏡）我查過了，鬼湖來回大概七小時。拍照不要拍太久，不然會摸黑下山。'},
  {t:'say',who:'narr',clock:'14:05',scene:'fog',text:'下午兩點。霧突然變濃了。你們走到一個四岔路口，指示牌倒在地上，箭頭不知道原本指向哪裡。'},
  {t:'photo',id:'ph2'},
  {t:'ev',id:'sign',name:'倒在地上的指示牌',text:'「鬼湖　往北 3.2K｜大鬼山　往西 2.1K｜溪谷　往東 1.5K｜登山口　往南 4.0K」'},
@@ -428,6 +429,7 @@ const SCRIPT=[
  {t:'say',who:'zhe',f:'s',text:'阿安！你沒事吧？我們找你好久！'},
  {t:'say',who:'narr',text:'學長把你拉起來。胖虎、雅婷、阿傑、小米，大家都在，一個都不少。'},
  {t:'say',who:'zhe',text:'霧太大了，回不去。我們往溪谷走，下面一定有路。'},
+ {t:'say',who:'jie',text:'嗯，我看過地圖。溪谷下面有路，跟著水走就對了。'},
  {t:'photo',id:'ph4'},
  {t:'end',ch:1},
 
@@ -446,6 +448,7 @@ const SCRIPT=[
  {t:'say',who:'narr',text:'是小米。可是……小米明明就坐在你旁邊。'},
  {t:'cut',id:'count',viewers:7},
  {t:'say',who:'ting',f:'shock',text:'七……七個人？我們不是只有六個嗎？'},
+ {t:'say',who:'jie',f:'shock',text:'（一個一個數）一、二、三、四、五、六……七。我數了三次，都是七。'},
  {t:'say',who:'zhe',f:'a',text:'其中一個，是魔神仔。'},
  {t:'ev',id:'twin',name:'兩個小米',text:'小米 A：下午一直跟大家在一起，鞋子乾乾淨淨。小米 B：剛剛才找到工寮，全身是泥巴，手機剩 3% 電。'},
  {t:'puzzle',id:'twin'},
@@ -561,7 +564,7 @@ const WHO={narr:'',me:'你（阿安）',zhe:'學長 林哲',zhe2:'學長 林哲'
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fresh(){return {i:0,ev:[],log:[],photos:[],ch:{},chText:{},hints:{},wrong:0,deaths:0,clock:'09:20',chap:1,chapName:'登山口',scene:'trail',viewers:6,live:true,snap:null}}
+function fresh(){return {v:2,i:0,ev:[],log:[],photos:[],ch:{},chText:{},hints:{},wrong:0,deaths:0,clock:'09:20',chap:1,chapName:'登山口',scene:'trail',viewers:6,live:true,snap:null}}
 let S=fresh();
 function save(){try{localStorage.setItem('seventh',JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem('seventh');return r?JSON.parse(r):null}catch(e){return null}}
@@ -1005,6 +1008,8 @@ function chapterSheet(){
 
 /* ================= boot ================= */
 const saved=load();
+// 1.2 新增阿傑的台詞：舊存檔的位置往後挪，接回原本那一句
+if(saved&&!saved.v&&saved.i>0){SCRIPT.forEach((st,n)=>{if(st.t==='say'&&st.who==='jie'&&n<=saved.i)saved.i++});saved.v=2}
 if(saved&&saved.i>0&&SCRIPT[saved.i])$('btnResume').hidden=false;
 $('btnStart').onclick=()=>{audio.init();S=fresh();save();$('title').hidden=true;render()};
 $('btnResume').onclick=()=>{audio.init();S=Object.assign(fresh(),saved);$('title').hidden=true;render()};

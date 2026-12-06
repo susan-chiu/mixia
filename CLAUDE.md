@@ -23,7 +23,7 @@ app/            只會注入 App、網頁版不載入的腳本（prepare_www.py 
   ux.js         設定（驚嚇強度、震動、字級、放慢計時）、新手導覽、localStorage 備份
   ads.js        AdMob 獎勵式廣告
   art.js        故事內場景背景、角色頭像換成 AI 圖（依 ART 清單）
-  extras.js     破關畫面的「打開下一個抽屜」推薦與「分享給朋友」
+  extras.js     破關畫面的「打開下一個抽屜」推薦、「分享給朋友」、系統評分視窗（60 天最多一次）
   android.js    Android 返回鍵：先關視窗、故事裡回首頁、首頁縮到背景
 scripts/
   prepare_www.py   web/ → www/，注入三支腳本、換掉 Google Fonts、加 iOS 觸控 CSS
@@ -150,7 +150,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 - 剩下的預告片：拾 `eighth` 鏡頭 4、5、6（到齊後六段重剪，更新 vlen）
 - 剪接腳本參數：鏡頭照順序接、每段修掉慢開頭，總長約 40 秒；各段先 loudnorm -18 再整支 -14.4 LUFS，頭尾淡入淡出
 - 故事內圖片（場景背景、角色頭像、劇情照片）：`app/art.js` 依 ART 清單把圖疊上去，圖放 `web/v/art/`。
-  已完成：貳 `yunding`（8 背景＋4 頭像）、參 `metro`（5 背景＋9 頭像）、肆 `wonders`（8 背景＋5 頭像）、伍 `live`（6 背景＋3 頭像）、陸 `seventh`（6 背景＋6 頭像＋5 照片；阿傑 jie 沒有台詞所以頭像不會出現）、柒 `nightmare`（6 背景＋2 頭像＋5 夢日記照片），12/05，皆橫式 1200×900。其餘故事等 Susan 生成，每個故事一個 zip 交來。
+  已完成：貳 `yunding`（8 背景＋4 頭像）、參 `metro`（5 背景＋9 頭像）、肆 `wonders`（8 背景＋5 頭像）、伍 `live`（6 背景＋3 頭像）、陸 `seventh`（6 背景＋6 頭像＋5 照片；12/06 幫阿傑 jie 加了 3 句台詞，舊存檔用 S.v 轉換位置）、柒 `nightmare`（6 背景＋2 頭像＋5 夢日記照片），12/05，皆橫式 1200×900。其餘故事等 Susan 生成，每個故事一個 zip 交來。
   背景改用 3:4 直式；頭像壓到 256×256。角色長相以 Claude Docs「謎匣 角色設定表」為準，故事之間不混用參考圖。
   劇情照片：art.js 的 ART.{id}.photo 登記；包 renderPhoto（拍照當下拍立得）、#ph 放大謎題（#zoom 上方加 #artZoom）、
   相簿清單 li（依 .ts 時間＋b 名稱對 PHOTOS 找 id）三處都換。照片存 1000×750。

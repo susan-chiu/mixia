@@ -148,8 +148,25 @@
     }).catch(function () { textShare(ending); }).then(done, done);
   }
 
+  /* 破關後請玩家評分：用系統內建的評分視窗（iOS／Google Play 自己會限制次數），
+     我們再自己限制 60 天最多問一次。外掛不存在或出錯就什麼都不做。 */
+  function askReview() {
+    try {
+      var P = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins.InAppReview;
+      if (!P) return;
+      var last = +localStorage.getItem('mixia_review_at') || 0;
+      if (Date.now() - last < 60 * 864e5) return;
+      setTimeout(function () {
+        if (!document.querySelector('.endcard')) return;
+        try { localStorage.setItem('mixia_review_at', String(Date.now())); } catch (x) {}
+        P.requestReview().catch(function () {});
+      }, 3000);
+    } catch (e) {}
+  }
+
   function decorate(card) {
     if (card.querySelector('.mx-more')) return;
+    askReview();
     var h2 = card.querySelector('h2');
     var ending = h2 ? h2.textContent.trim() : '';
     var n = pickNext();
