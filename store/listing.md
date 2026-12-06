@@ -40,7 +40,12 @@
 ・多重結局與隱藏結局：收集每個故事的結局
 ・死亡圖鑑：每一次走錯路，都會記下來
 ・章節選擇：卡關時可以看提示，也可以從解鎖過的章節重玩
-・不用註冊、沒有廣告、離線也能玩
+・每個故事都有電影感預告片、場景插圖與角色頭像
+・破關後可以做一張結局分享卡，傳給朋友
+・不用註冊、離線也能玩
+
+【免費遊玩】
+第壹到第陸個故事完全免費。提示每次有 3 次免費，用完可以看一段短片再換 3 次；第柒到第拾個故事看一段短片就永久開啟。沒有插頁廣告、沒有橫幅廣告，廣告不會打斷故事。
 
 內容含有恐怖、驚嚇的情節與角色死亡的描寫，建議 13 歲以上遊玩。
 
@@ -57,8 +62,14 @@
 這個 App 只支援 iPhone，不需要 iPad 截圖。
 
 ## App 隱私（App Privacy）
-- 「你或你的第三方合作夥伴是否從這個 App 收集資料？」→ **否，我們不從這個 App 收集資料**
-- 結果會顯示：**未收集資料**（Data Not Collected）
+1.1 起有 AdMob 獎勵式廣告，已在 App Store Connect 宣告「用於追蹤」，維持現狀即可，不要改回「未收集資料」。
+
+## 1.2 更新內容（What's New，4000）
+・十個故事都有全新的電影感預告片
+・故事裡換上新的場景插圖與角色頭像
+・破關後可以「打開下一個抽屜」，或做一張結局分享卡傳給朋友
+・新封面與驚嚇畫面
+・支援 iOS 15 以上
 
 ## 年齡分級問卷
 照實回答，Apple 會自動算出分級：
@@ -72,5 +83,4 @@
 已在 App 設定裡寫好「不使用非豁免加密」，上傳後不會再問。
 
 ## 給審核人員的備註（App Review Information › Notes）
-本 App 為單機故事解謎遊戲，不需要登入帳號。所有故事、圖片、影片都內建在 App 裡，離線也能遊玩。點首頁任一抽屜，再按卡片上的播放／開始按鈕，進入故事後按第一顆主按鈕即可開始；遊戲畫面上方工具列有「提示」按鈕，「選擇章節」可跳到已解鎖的章節。
-This is an offline, story-driven puzzle game. No account or login is required. All content is bundled in the app. Tap any drawer on the home screen, open the story, and press the first (highlighted) button to begin. The toolbar at the top has a Hint (提示) button, and Chapter Select (選擇章節) jumps to unlocked chapters.
+用 store/review_notes.txt 的內容（1.2 已更新：含 AdMob 獎勵式廣告、分享功能說明）。

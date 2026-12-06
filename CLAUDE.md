@@ -81,7 +81,7 @@ npx cap sync ios                   # 同步到 Xcode 專案
 本機測試直接用瀏覽器開 `www/index.html`（file:// 就可以，不需要起伺服器）。
 `www/` 是產出物，已經在 `.gitignore`，只 commit `web/`。
 
-改了遊戲文字之後要重跑 `scripts/build_fonts.py`，否則新字會變成豆腐方塊。
+改了遊戲文字或 `app/*.js` 裡的中文之後要重跑 `scripts/build_fonts.py`（12/06 起也會掃 app/），否則新字會用系統字型代替。
 
 ### 版本與建置
 
@@ -157,4 +157,5 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
   素材收齊後再一起建 1.2（Susan 12/05 決定）。
 - Susan 用 Google Flow 生成，提示詞在 Claude Docs「謎匣 預告片 Google Flow 提示詞」
 - 有一個排程每隔一天中午 12:10 會產出下一個故事的提示詞
+- 1.2 送審時：描述改用 store/listing.md 新版（拿掉「沒有廣告」，1.1 線上版還寫著）、貼 1.2 更新內容、審查備註用 store/review_notes.txt；截圖等素材到齊後重拍
 - 素材到齊後：建 1.2 → TestFlight → Susan 試裝 → 她說「送」才送審

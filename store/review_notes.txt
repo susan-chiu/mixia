@@ -4,7 +4,7 @@ Thank you for reviewing 謎匣 (Riddle Box). Answers to your questions:
 The attached file mixia_review_recording.mp4 (about 3 minutes) was captured on a physical iPhone running the latest iOS. It starts from launching the app from the Home Screen (launch screen) and shows the typical user flow: the home screen with the 10 story drawers, opening Story 1 "1996 的訊號" (story page and trailer), starting Chapter 1 (in-story video clip and story text), and Chapter 2 where the player reads the clues and solves a 4-digit code-lock puzzle to continue. The app has no account registration, login, account deletion, user-generated content, in-app purchases or paid content.
 
 2. Purpose and target audience
-謎匣 is an offline, story-driven horror/mystery puzzle game for teenagers (13+) and adults who enjoy interactive fiction. It contains 10 original stories ("drawers"). Players read clues, compare evidence and solve puzzles (code locks, timeline reasoning) to move the story forward, and make timed choices that lead to multiple endings. The value: a complete, ad-free reading-and-puzzle experience that trains careful reading and logical reasoning, playable anywhere without an internet connection.
+謎匣 is an offline, story-driven horror/mystery puzzle game for teenagers (13+) and adults who enjoy interactive fiction. It contains 10 original stories ("drawers"). Players read clues, compare evidence and solve puzzles (code locks, timeline reasoning) to move the story forward, and make timed choices that lead to multiple endings. The value: a complete reading-and-puzzle experience that trains careful reading and logical reasoning, playable anywhere without an internet connection.
 
 3. How to access the main features
 No login, account or sample files are required.
@@ -14,13 +14,16 @@ No login, account or sample files are required.
 - Endings and deaths are recorded on the home screen tabs (結局 / 死亡圖鑑).
 
 4. External services, tools or platforms
-None. The app does not connect to any server, does not use any third-party SDK, analytics, advertising, authentication, payment processor or AI service. All stories, images, audio and videos are bundled inside the app. The app is built with the open-source Capacitor framework (with its Splash Screen, Status Bar and Haptics plugins). Fonts are bundled and licensed under the SIL Open Font License. Game progress is stored only on the device.
+- Google AdMob (Google Mobile Ads SDK) for optional rewarded video ads only. Stories 1-6 are completely free. Each story gives 3 free hints; after that the player may watch a short rewarded video for 3 more hints. Stories 7-10 can be unlocked permanently by watching one rewarded video. There are no interstitial or banner ads. If no ad is available (for example during review), the hint or story is granted anyway, so no content is ever blocked.
+- App Tracking Transparency: before the system prompt, a short in-app explanation screen is shown once. Declining tracking does not limit any feature.
+- The share button on a story's ending screen creates an ending image and opens the standard iOS share sheet (Capacitor Share and Filesystem plugins). Photo library access is used only if the user chooses "Save Image" there.
+- No login, server, analytics, payment or AI service is used. All stories, images, audio and videos are bundled in the app. Fonts are bundled under the SIL Open Font License. Game progress is stored only on the device.
 
 5. Regional differences
 None. The app works the same in all regions. The content is in Traditional Chinese.
 
 6. Regulated industry / third-party material
-Not applicable. The app is not in a regulated industry. All stories, illustrations, music, sound effects and video clips are original content created by the developer; no protected third-party material is used.
+Not applicable. The app is not in a regulated industry. All stories, illustrations, music, sound effects and video clips are original content created by the developer (some illustrations and trailer footage were made by the developer with generative AI tools); no protected third-party material is used.
 
 —
-本 App 為單機故事解謎遊戲，不需要登入帳號，不連線任何伺服器。點首頁任一抽屜 → 卡片上的開始按鈕 → 進入故事後按第一顆主按鈕開始；上方工具列有「提示」「音效」「選擇章節」。
+本 App 為單機故事解謎遊戲，不需要登入帳號。僅使用 AdMob 獎勵式廣告（看短片換提示、解鎖第柒～拾匣），沒有廣告時一律直接放行。點首頁任一抽屜 → 卡片上的開始按鈕 → 進入故事後按第一顆主按鈕開始；上方工具列有「提示」「音效」「選擇章節」。

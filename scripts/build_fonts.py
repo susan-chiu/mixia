@@ -24,7 +24,7 @@ FACES = [('Noto Sans TC', 'noto-sans-tc', [400, 500, 700, 900]),
          ('IBM Plex Mono', 'ibm-plex-mono', [500, 600])]
 
 used = set()
-for p in glob.glob(os.path.join(WEB, '**', '*.*'), recursive=True):
+for p in glob.glob(os.path.join(WEB, '**', '*.*'), recursive=True) + glob.glob(os.path.join(ROOT, 'app', '*.js')):
     if p.endswith(('.html', '.js')) and os.sep + 'fonts' + os.sep not in p:
         used.update(ord(c) for c in open(p, encoding='utf8').read())
 used |= set(range(0x20, 0x7f))  # 英數字一律保留
