@@ -106,6 +106,7 @@
         '<div class="ux-row"><label>驚嚇畫面</label><small>溫和模式：突然跳出來的畫面改成慢慢淡入，那一下不出聲、不震動。劇情不變。</small>' + seg('scare', [['full', '完整驚嚇'], ['soft', '溫和模式']], S.scare) + '</div>' +
         (native ? '<div class="ux-row"><label>震動</label><small>驚嚇和死亡時，手機會震動。</small>' + seg('haptics', [['true', '開'], ['false', '關']], S.haptics) + '</div>' : '') +
         '<div class="ux-row"><label>字體大小</label><small>故事內文和選項的字會跟著變大。</small>' + seg('font', [[0, '標準'], [1, '大'], [2, '特大']], S.font) + '</div>' +
+        (window.__mixiaNotify ? '<div class="ux-row"><label>晚上提醒</label><small>隔幾天沒打開，晚上 9 點半會收到一則小小的恐怖提醒。</small>' + seg('notify', [['true', '開'], ['false', '關']], window.__mixiaNotify.on()) + '</div>' : '') +
         '<div class="ux-row"><label>限時選擇</label><small>加長：倒數時間變成 1.8 倍，適合想慢慢讀的人。</small>' + seg('slow', [['false', '標準'], ['true', '加長時間']], S.slow) + '</div>' +
         (isHome ? '<div class="ux-row"><button class="ux-link" data-ob>重看新手引導</button></div>' : '') + '</div>';
     }
@@ -116,6 +117,7 @@
       if (t.closest('[data-ob]')) { ov.remove(); openOnboarding(true); return; }
       var b = t.closest('.ux-seg button'); if (!b) return;
       var k = b.parentNode.getAttribute('data-k'), v = b.getAttribute('data-v');
+      if (k === 'notify') { Promise.resolve(window.__mixiaNotify.set(v === 'true')).then(draw, draw); return; }
       S[k] = (k === 'font') ? +v : (k === 'scare') ? v : (v === 'true');
       save(S); applyAll(); draw();
     });

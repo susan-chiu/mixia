@@ -25,6 +25,9 @@ app/            只會注入 App、網頁版不載入的腳本（prepare_www.py 
   art.js        故事內場景背景、角色頭像換成 AI 圖（依 ART 清單）
   extras.js     破關畫面的「打開下一個抽屜」推薦、「分享給朋友」、系統評分視窗（60 天最多一次）
   android.js    Android 返回鍵：先關視窗、故事裡回首頁、首頁縮到背景
+  notify.js     晚上提醒（本機通知，21:30，2/5/12 天後；玩家同意才排，設定可關）
+  gc.js         Game Center 成就（只有 iOS；依本機進度計算，原生端 ios/App/App/GameCenterPlugin.swift，
+                由 MainViewController 註冊；成就清單與圖在 store/gamecenter.md、store/gamecenter/）
 scripts/
   prepare_www.py   web/ → www/，注入三支腳本、換掉 Google Fonts、加 iOS 觸控 CSS
   build_fonts.py   重新子集化字型
@@ -158,4 +161,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 - Susan 用 Google Flow 生成，提示詞在 Claude Docs「謎匣 預告片 Google Flow 提示詞」
 - 有一個排程每隔一天中午 12:10 會產出下一個故事的提示詞
 - 1.2 送審時：描述改用 store/listing.md 新版（拿掉「沒有廣告」，1.1 線上版還寫著）、貼 1.2 更新內容、審查備註用 store/review_notes.txt；截圖等素材到齊後重拍
+- 12/06 新功能：首頁「繼續上次的故事」（mixia_last）、結局圖鑑「看線索」（index.html ENDING_CLUES）、晚上提醒、Game Center 成就、破關評分
+- Game Center 送審前要做：App Store Connect 建 17 個成就（store/gamecenter.md）、1.2 版本頁打開 Game Center 並加入成就。
+  Swift 只能在 Codemagic 編譯驗證；第一次建 1.2 時注意 GameCenterPlugin.swift 與 entitlements 簽章有沒有錯
 - 素材到齊後：建 1.2 → TestFlight → Susan 試裝 → 她說「送」才送審

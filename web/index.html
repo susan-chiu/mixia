@@ -142,6 +142,16 @@ main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px 20px;d
 .item span:first-child{display:flex;align-items:center;gap:8px}
 .item.lock{color:var(--muted)}
 .item small{font-size:12px;color:var(--muted)}
+.item.clue{flex-wrap:wrap}
+.item.clue details{flex-basis:100%;font-size:13px;color:#b9b0cc;margin-top:2px}
+.item.clue summary{cursor:pointer;list-style:none;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:4px;min-height:28px}
+.item.clue summary::-webkit-details-marker{display:none}
+.item.clue details[open] summary{color:var(--paper)}
+.resume{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper);background:var(--panel);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;box-shadow:0 0 18px var(--glow);min-height:56px}
+.resume i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--fg);flex:none}
+.resume span{display:grid;gap:2px;flex:1;min-width:0}
+.resume small{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.resume b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .intro{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px;margin:16px 0 0}
 
@@ -253,6 +263,18 @@ const GAMES=[
   blurb:'第十一個抽屜還鎖著。可是昨天晚上，有人聽見它自己動了一下。',facts:'— · — · —',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#2a1c12"/><rect x="12" y="34" width="80" height="68" rx="4" fill="#3b2a1f" stroke="#5a4232" stroke-width="3"/><rect x="12" y="34" width="80" height="16" fill="#4a3424"/><rect x="44" y="60" width="16" height="20" rx="3" fill="#1a120c"/><circle cx="52" cy="68" r="3" fill="#ff4a4a"/><circle cx="52" cy="68" r="7" fill="#ff4a4a" opacity=".25"/><text x="52" y="122" font-family="serif" font-size="11" fill="#95a1b7" text-anchor="middle">尚未開啟</text></svg>`}
 ];
+const ENDING_CLUES={
+ '1996':{'重逢':'最後一次通話，跟她約好會再見面。','訊號':'最後一次通話，不說出你是誰。'},
+ yunding:{'全員生還':'一個人都不丟下，大家一起走出大門。','新的守夜人':'大家都逃出去了，你卻停在門口。','獨自逃出':'六點以前，一個人先跑。','守夜人的名字':'讓全員生還，而且把死亡圖鑑收集完整。'},
+ metro:{'末班車上的朋友':'最後，留下來陪她。','各自的終點':'最後，把手機還給她，各自回家。','名偵探':'一次提示都不看，破完整個案子。'},
+ wonders:{'真相大白':'讓真相被所有人聽見。','我們的秘密':'和社員一起守住七大不可思議的秘密。','怪談社王牌':'一次提示都不看，破完七大不可思議。'},
+ live:{'真相直播':'最後，讓直播繼續開著。','沒播出的真相':'最後，選擇先下播。','神級管理員':'不看提示，直播也一次都沒中斷。'},
+ seventh:{'不回頭':'下山時，不要再看樹林那邊。','還會再見':'下山時，對樹林邊的人影揮揮手。','山林嚮導':'不看提示，也一次都沒迷失。'},
+ nightmare:{'早安':'最後，對鏡子裡的自己好一點。','今晚見':'最後，假裝沒看到鏡子裡的她。','清醒夢大師':'不看提示，也一次都沒困在夢裡。'},
+ haunt:{'年度熟客':'約好明年還要開鬼屋。','閉館':'把家政教室封起來。','最強總指揮':'不看提示，也沒有任何人被留下。'},
+ loop:{'星期六':'幫她把筆記本好好收著。','第 49 次':'把筆記本丟掉。','時間守護者':'不看提示，一次都不重來。'},
+ eighth:{'下課':'推開那扇門。','第八節':'回頭，回到教室。','未來的旅人':'不看提示，時間一次都沒被重置。'}
+};
 const DEATH_NAMES={door:'開門',answer:'回應',hesitate:'猶豫',redvest:'紅背心',follow:'灰衣房務員',dark:'沒電',voice:'點名',mirror:'回頭',exit:'最後一眼'};
 const DEATH_HINT={door:'第一章',answer:'第一章',hesitate:'第一章',redvest:'第二章',follow:'第二章',dark:'第三章',voice:'第三章',mirror:'第四章',exit:'最終章'};
 const WHISPERS=['第十一個抽屜，昨天晚上好像動了一下。','時鐘停在 17:29，放學鐘一直沒響。','12:10 的鐘聲一響，一切又重來了。','鐘聲每 9 分鐘響一次。','售票箱裡，多了 47 枚舊硬幣。','點名的時候，多了一個人。','聊天室裡，有一個帳號比畫面早了 10 秒。','你確定，剛剛只有你一個人在看嗎？','23:00 了。收音機，又亮了。','別回頭。它就在你後面。','規則，有幾條是假的。','末班車上，少了一個人。','社辦裡，為什麼多了一張椅子？','有人在敲你的螢幕。'];
@@ -263,6 +285,10 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let sel=ls('mixia_sel');if(sel==null||!GAMES[sel])sel=0;
 let tab='box';
+/* 記住最後打開的故事，首頁顯示「繼續上次的故事」 */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="g/"]');if(!a)return;
+  const m=/g\/([a-z0-9]+)\.html/.exec(a.getAttribute('href'));const g=m&&GAMES.find(x=>x.href==='g/'+m[1]+'.html');
+  if(g)lsSet('mixia_last',{id:g.id,t:Date.now()})},true);
 
 /* ---------- hero art ---------- */
 function heroSVG(){
@@ -354,6 +380,15 @@ function hero(){
     <div class="hero-act"><button class="snd" id="snd" aria-pressed="${amb.on}">${ico(amb.on?'speaker':'mute')}${amb.on?'音效開':'音效'}</button><div class="pill">${ico(opened?'unlock':'lock')}${opened} / ${total}</div></div></div>
    <p class="whisper" id="whisper"></p></header>`;
 }
+function lastPlayed(){
+  const l=ls('mixia_last');if(!l||!l.id||l.done)return null;
+  const g=GAMES.find(x=>x.id===l.id);if(!g||g.locked)return null;
+  const p=progressOf(g);return p&&p.started?{g,p}:null;
+}
+function resumeView(){
+  const r=lastPlayed();if(!r)return '';const {g,p}=r;
+  return `<a class="resume" href="${g.href}" style="--acc:${g.acc};--glow:${g.acc}40;--fg:${g.fg}" aria-label="繼續上次的故事：${esc(g.title)}，第 ${p.chap} 章"><i>${ico('play')}</i><span><small>繼續上次的故事 · 第 ${Math.min(5,p.chap)} 章</small><b>第${g.no}匣《${esc(g.title)}》</b></span></a>`;
+}
 function boxView(){
   const g=GAMES[sel],p=progressOf(g),T=window.MIXIA_TRAILER;
   const drawers=GAMES.map((x,i)=>`<button class="drawer${x.locked?' locked':''}" data-i="${i}" aria-pressed="${i===sel}" style="--acc:${x.acc};--glow:${x.acc}33" aria-label="${x.locked?'第'+x.no+'匣：尚未開啟':'打開第'+x.no+'匣：'+x.title}"><b>${x.no}</b>${ico(x.icon,'di')}<span>${x.short}</span><i class="kh"></i></button>`).join('');
@@ -366,7 +401,7 @@ function boxView(){
     action=`<div class="prog"><div class="row"><span>${endTxt}</span><span>${p.started?Math.min(5,p.chap)+' / 5 章':''}</span></div><div class="bar"><i style="width:${Math.min(100,p.pct)}%;background:${g.acc};box-shadow:0 0 8px ${g.acc}"></i></div></div>
      <a class="cta" href="${g.href}" style="background:${g.btnBg||g.acc};color:${g.fg}">${ico('play')}${label}</a>`;
   }
-  return `<section class="box" aria-label="劇本抽屜"><div class="box-h"><span>${ico('key')}選一個抽屜</span><span>NO. 001–011</span></div><div class="drawers">${drawers}</div></section>
+  return resumeView()+`<section class="box" aria-label="劇本抽屜"><div class="box-h"><span>${ico('key')}選一個抽屜</span><span>NO. 001–011</span></div><div class="drawers">${drawers}</div></section>
   <article class="card">
     <div class="cover poster${g.video?' photo':''}" id="cover">${T?T.posterSVG(g.id,g.locked?'即將上映':g.title):g.cover}<div class="nz"></div><div class="gen"><span>生成中</span><b>0%</b></div>
       ${!g.locked&&T?`<button class="play" id="playTr" aria-label="播放《${esc(g.title)}》預告"><i>${ico('play')}</i>${g.video?'AI 預告片 0:'+String(g.vlen).padStart(2,'0'):'播放預告 0:'+String(T.trailerSecs(g.id)).padStart(2,'0')}</button>`:''}</div>
@@ -381,7 +416,7 @@ function endingsView(){
   return `<p class="intro">${ico('trophy')}<span>每個故事的結局，由你的選擇決定。目前收集 ${got} / ${total}。</span></p><div class="list">${live.map(g=>{const have=all[g.id]||[];
     return `<section class="sec"><h3 style="color:${g.acc}">${ico(g.icon)}<span style="color:var(--paper)">第${g.no}匣 · ${g.title}</span></h3><div class="items">${g.endings.map(e=>have.includes(e)
       ?`<div class="item"><span>${ico('check')}${e}</span><span class="chip" style="color:${g.acc}">${e===g.hiddenEnding?'隱藏':'已達成'}</span></div>`
-      :`<div class="item lock"><span>${ico('lock')}${e===g.hiddenEnding?'？？？（隱藏）':'？？？'}</span><small>未解鎖</small></div>`).join('')}</div></section>`}).join('')}</div>`;
+      :`<div class="item lock${(ENDING_CLUES[g.id]||{})[e]?' clue':''}"><span>${ico('lock')}${e===g.hiddenEnding?'？？？（隱藏）':'？？？'}</span><small>未解鎖</small>${(ENDING_CLUES[g.id]||{})[e]?`<details><summary>${ico('eye')}看線索</summary>${ENDING_CLUES[g.id][e]}</details>`:''}</div>`).join('')}</div></section>`}).join('')}</div>`;
 }
 const GAME_DEATHS={"live":[["pinwheel","走向摩天輪","第二章"],["ignore","錯過的訊息","第二章"],["fakemod","迷路","第三章"],["believe","照劇本走","第四章"],["wheel","最高點","最終章"],["levers","失控","最終章"]],"seventh":[["eat","冰涼的飯糰","第二章"],["kick","被推出門的人","第二章"],["answer","回應","第三章"],["confront","拆穿","第四章"],["lookback","回頭","最終章"]],"nightmare":[["pen","寫下名字","第一章"],["stairs","往下掉","第二章"],["sleep","睡著","第三章"],["door","早安","第四章"],["stay","留下來","最終章"]],"haunt":[["open9","第九個衣櫃","第二章"],["run","在黑暗裡奔跑","第三章"],["reach","伸手","第四章"],["home","跟我回家","最終章"]],"loop":[["fan","12:10","第二章"],["roof","第十三階","最終章"],["wish","第二個願望","第四章"],["alone","一個人跑","最終章"]],"eighth":[["knock","拍打玻璃","第二章"],["sit","回到座位","第三章"],["tell","說出真相","第四章"],["stay","06:00","最終章"]]};
 function deathsView(){

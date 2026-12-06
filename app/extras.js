@@ -18,6 +18,15 @@
   STORIES.forEach(function (s, i) { if (s[0] === id) me = i; });
   if (me < 0) return;
 
+  /* 首頁「繼續上次的故事」：在故事裡按開始／繼續就記下來，看到最終結局就標成已完成 */
+  function setLast(done) {
+    try { localStorage.setItem('mixia_last', JSON.stringify({ id: id, t: Date.now(), done: !!done })); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#btnStart,#btnResume');
+    if (b) setLast(false);
+  }, true);
+
   function endings() {
     try { return JSON.parse(localStorage.getItem('mixia_endings') || '{}') || {}; } catch (e) { return {}; }
   }
@@ -166,6 +175,7 @@
 
   function decorate(card) {
     if (card.querySelector('.mx-more')) return;
+    setLast(true);
     askReview();
     var h2 = card.querySelector('h2');
     var ending = h2 ? h2.textContent.trim() : '';

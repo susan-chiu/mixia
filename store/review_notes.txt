@@ -17,6 +17,9 @@ No login, account or sample files are required.
 - Google AdMob (Google Mobile Ads SDK) for optional rewarded video ads only. Stories 1-6 are completely free. Each story gives 3 free hints; after that the player may watch a short rewarded video for 3 more hints. Stories 7-10 can be unlocked permanently by watching one rewarded video. There are no interstitial or banner ads. If no ad is available (for example during review), the hint or story is granted anyway, so no content is ever blocked.
 - App Tracking Transparency: before the system prompt, a short in-app explanation screen is shown once. Declining tracking does not limit any feature.
 - The share button on a story's ending screen creates an ending image and opens the standard iOS share sheet (Capacitor Share and Filesystem plugins). Photo library access is used only if the user chooses "Save Image" there.
+- Game Center (optional): achievements for finishing stories and collecting endings. The game is fully playable without signing in to Game Center.
+- Local notifications (optional, opt-in): after the player finishes a story, the app asks once whether they want an occasional evening reminder (9:30 pm, only if the app has not been opened for a few days). It can be turned off in Settings (設定 › 晚上提醒). Notifications are scheduled on the device; no server or push service is used.
+- In-app rating: the standard system review prompt (SKStoreReviewController) may appear after finishing a story, at most once every 60 days.
 - No login, server, analytics, payment or AI service is used. All stories, images, audio and videos are bundled in the app. Fonts are bundled under the SIL Open Font License. Game progress is stored only on the device.
 
 5. Regional differences
