@@ -40,6 +40,29 @@ workflows:
         script: |
           python3 scripts/prepare_www.py
           npx cap sync ios
+      - name: Game Center 簽章（App ID 開 Game Center，描述檔要包含它）
+        script: |
+          set -e
+          BID=$(app-store-connect bundle-ids list --bundle-id-identifier tw.mixia.riddlebox --strict-match-identifier --json | python3 -c 'import json,sys;print(json.load(sys.stdin)[0]["id"])')
+          app-store-connect bundle-ids enable-capabilities "$BID" --capability "Game Center" || echo "Game Center 已經開啟"
+          NAME="Mixia App Store GameCenter"
+          for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$D"
+            # 移除不含 Game Center 的舊描述檔，避免 Xcode 又挑到它
+            for F in "$D"/*.mobileprovision; do
+              [ -f "$F" ] || continue
+              security cms -D -i "$F" 2>/dev/null | grep -q "com.apple.developer.game-center" || { echo "移除舊描述檔 $F"; rm -f "$F"; }
+            done
+          done
+          D="$HOME/Library/MobileDevice/Provisioning Profiles"
+          FOUND=$(app-store-connect profiles list --type IOS_APP_STORE --state ACTIVE --name "$NAME" --json | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))')
+          if [ "$FOUND" != "0" ]; then
+            app-store-connect profiles list --type IOS_APP_STORE --state ACTIVE --name "$NAME" --save --profiles-dir "$D"
+          else
+            CERTS=$(app-store-connect certificates list --type DISTRIBUTION IOS_DISTRIBUTION --json | python3 -c 'import json,sys;print(" ".join(c["id"] for c in json.load(sys.stdin)))')
+            app-store-connect profiles create "$BID" --type IOS_APP_STORE --name "$NAME" --certificate-ids $CERTS --save --profiles-dir "$D"
+          fi
+          cp "$D"/*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/" 2>/dev/null || true
       - name: 套用簽章設定
         script: xcode-project use-profiles
       - name: 設定 build 號
