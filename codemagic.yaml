@@ -102,7 +102,8 @@ workflows:
           failure: true
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # 只給內部測試群組「自己測試」用，不送外部測試審查（外部要另外填測試資訊，會讓這步失敗）
+        submit_to_testflight: false
 
   # ──────────────────────────────────────────── Android：產出已簽章 AAB（上傳 Google Play）
   # 第一次要在 Codemagic 設定：
