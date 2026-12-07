@@ -44,7 +44,6 @@ workflows:
         script: |
           set -e
           BID=$(app-store-connect bundle-ids list --bundle-id-identifier tw.mixia.riddlebox --strict-match-identifier --json | python3 -c 'import json,sys;print(json.load(sys.stdin)[0]["id"])')
-          app-store-connect bundle-ids enable-capabilities "$BID" --capability "Game Center" || echo "Game Center 已經開啟"
           NAME="Mixia App Store GameCenter"
           for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
             mkdir -p "$D"
@@ -55,10 +54,17 @@ workflows:
             done
           done
           D="$HOME/Library/MobileDevice/Provisioning Profiles"
-          FOUND=$(app-store-connect profiles list --type IOS_APP_STORE --state ACTIVE --name "$NAME" --json | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))')
-          if [ "$FOUND" != "0" ]; then
+          # 同名描述檔：有效的就直接用；失效的（開權限後 Apple 會讓舊的失效）先刪掉再重建
+          app-store-connect profiles list --type IOS_APP_STORE --name "$NAME" --json > /tmp/gc_profiles.json
+          ACTIVE=$(python3 -c 'import json;print(" ".join(p["id"] for p in json.load(open("/tmp/gc_profiles.json")) if (p.get("attributes") or {}).get("profileState", (p.get("attributes") or {}).get("profile_state"))=="ACTIVE"))')
+          if [ -n "$ACTIVE" ]; then
             app-store-connect profiles list --type IOS_APP_STORE --state ACTIVE --name "$NAME" --save --profiles-dir "$D"
           else
+            # 只有要重建描述檔時才開權限（開權限會讓既有描述檔失效）
+            app-store-connect bundle-ids enable-capabilities "$BID" --capability "Game Center" || echo "Game Center 已經開啟"
+            for P in $(python3 -c 'import json;print(" ".join(p["id"] for p in json.load(open("/tmp/gc_profiles.json"))))'); do
+              app-store-connect profiles delete "$P" --ignore-not-found
+            done
             CERTS=$(app-store-connect certificates list --type DISTRIBUTION IOS_DISTRIBUTION --json | python3 -c 'import json,sys;print(" ".join(c["id"] for c in json.load(sys.stdin)))')
             app-store-connect profiles create "$BID" --type IOS_APP_STORE --name "$NAME" --certificate-ids $CERTS --save --profiles-dir "$D"
           fi
