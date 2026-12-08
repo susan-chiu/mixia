@@ -42,6 +42,11 @@
       bg: ['classroom', 'hall', 'oldstairs'],
       face: ['kui', 'da', 'chen'],
       photo: ['l1', 'l2', 'l3', 'l4', 'l5']
+    },
+    eighth: {
+      bg: ['classroom', 'window', 'screen', 'museum', 'dawn'],
+      face: ['ming', 'yu', 'k'],
+      photo: ['p1', 'p2', 'p3', 'p4', 'p5']
     }
   };
   var a = ART[id];
