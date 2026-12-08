@@ -7,6 +7,9 @@
   var id = m[1];
 
   var ART = {
+    '1996': {
+      bg: ['radio', 'library', 'classroom', 'tower', 'roof', 'home']
+    },
     yunding: {
       bg: ['bus', 'lobby', 'room', 'corridor', 'redvest', 'basement', 'floor4', 'exit'],
       face: ['xk', 'yq', 'teacher', 'driver']
@@ -64,6 +67,7 @@
   document.head.appendChild(css);
 
   // 先預載，切場景、換人說話時才不會閃
+  a.bg = a.bg || []; a.face = a.face || []; a.photo = a.photo || [];
   a.bg.forEach(function (k) { new Image().src = base + 'bg_' + k + '.jpg'; });
   a.face.forEach(function (k) { new Image().src = base + 'face_' + k + '.jpg'; });
   a.photo = a.photo || [];
