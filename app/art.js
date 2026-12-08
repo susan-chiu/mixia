@@ -32,6 +32,11 @@
       bg: ['desk', 'classroom', 'stairs', 'nurse', 'bedroom', 'mirror'],
       face: ['xj', 'mom'],
       photo: ['b1', 'b2', 'b3', 'b4', 'b5']
+    },
+    haunt: {
+      bg: ['gate', 'lobby', 'corridor', 'dark', 'office', 'field'],
+      face: ['py', 'bh', 'huang', 'xiu'],
+      photo: ['t1', 't2', 't3', 't4', 't5']
     }
   };
   var a = ART[id];
