@@ -69,7 +69,10 @@
 
   /* ---------- 語音朗讀：手機內建中文語音。原生用 TextToSpeech 外掛，網頁版用 speechSynthesis ---------- */
   var C = window.Capacitor;
-  var NTTS = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.TextToSpeech;
+  // iPhone 不用原生 TTS 外掛：它一啟動就搶 AVAudioSession，會讓遊戲的 Web Audio 音效全部消失（12/08 build 9）。
+  // iPhone 改用 WKWebView 內建的 speechSynthesis；Android WebView 沒有 speechSynthesis，才用外掛。
+  var ANDROID = C && C.getPlatform && C.getPlatform() === 'android';
+  var NTTS = ANDROID && C.Plugins && C.Plugins.TextToSpeech;
   var WTTS = !NTTS && window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
   var tts = get(K_TTS) === '1' && !!(NTTS || WTTS), spokenI = -1, speaking = false, speakGen = 0, ttsBtn = null;
   function voiceFor(who) {
