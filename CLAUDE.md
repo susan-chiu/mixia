@@ -126,7 +126,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 - 套件名稱 `tw.mixia.riddlebox`，Google Play 開發者帳號沿用潛境那個（個人帳號）
 - 個人帳號的新 App 要先跑**封閉測試：12 位以上測試者、連續 14 天**，才能申請正式版。做法照潛境的 `封閉測試招募.md`
-- 上傳金鑰 `mixia-upload-key.jks`（alias `mixia`）在 Susan 手上，Codemagic 參照名稱 `mixia_keystore`；金鑰不進版控
+- 上傳金鑰 `mixia-upload-key.jks`（alias `mixia`）在 Susan 手上，Codemagic 參照名稱是 SHA-256 指紋 `C7:1D:…:A4:66`（12/09 上傳時沒改名，codemagic.yaml 已對應）；金鑰不進版控
 - AdMob Android（12/05 建立）：App ID `ca-app-pub-9380365042342904~5778849287`、
   Hint Reward `ca-app-pub-9380365042342904/4465767614`、Story Unlock `ca-app-pub-9380365042342904/6221702414`，
   已寫在 build.gradle 與 ads.js。AdMob 要等 Play 上架並連結商店後才會解除「廣告放送受限」
