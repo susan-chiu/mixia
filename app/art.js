@@ -37,6 +37,11 @@
       bg: ['gate', 'lobby', 'corridor', 'dark', 'office', 'field'],
       face: ['py', 'bh', 'huang', 'xiu'],
       photo: ['t1', 't2', 't3', 't4', 't5']
+    },
+    loop: {
+      bg: ['classroom', 'hall', 'oldstairs'],
+      face: ['kui', 'da', 'chen'],
+      photo: ['l1', 'l2', 'l3', 'l4', 'l5']
     }
   };
   var a = ART[id];
