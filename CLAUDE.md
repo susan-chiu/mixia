@@ -20,6 +20,8 @@ web/            App 的全部內容（會被 prepare_www.py 複製成 www/）
   fonts/        子集化過的 woff2（只含遊戲裡出現過的字）
 app/            只會注入 App、網頁版不載入的腳本（prepare_www.py 負責注入）
   native.js     音效（iOS audio session）與震動。不要把廣告寫進來。
+                **不要加任何會在啟動時設定 AVAudioSession 的原生外掛**（12/08 TextToSpeech 外掛害 iPhone 全部沒音效；
+                capacitor.config.json 的 ios.includePlugins 已把它排除，iPhone 朗讀用 WebView 的 speechSynthesis）
   ux.js         設定（驚嚇強度、震動、字級、放慢計時）、新手導覽、localStorage 備份
   ads.js        AdMob 獎勵式廣告
   art.js        故事內場景背景、角色頭像換成 AI 圖（依 ART 清單）
