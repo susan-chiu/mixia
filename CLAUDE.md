@@ -132,6 +132,9 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
   已寫在 build.gradle 與 ads.js。AdMob 要等 Play 上架並連結商店後才會解除「廣告放送受限」
 - `ads.js` 依平台選廣告單元；ATT 只在 iOS 問。`extras.js` 分享連結與分享卡文字依平台換成 Google Play
 - 圖示、啟動畫面由 iOS 的發光寶盒圖用 `@capacitor/assets` 產生（adaptive icon 背景色 #181f33）
+- 12/09：封閉測試 Alpha 已送審（版本 2 (1.2.0)，Codemagic build #2）。測試名單用 Google 群組 mixia-testers@googlegroups.com（任何人可加入、成員名單只有 Susan 看得到），開放 178 國。
+  招募連結：群組 https://groups.google.com/g/mixia-testers → 測試 https://play.google.com/apps/testing/tw.mixia.riddlebox；訊息在 store/play/封閉測試招募訊息.txt；
+  Android 宣傳片結尾 QR 指向群組（/home/claude/work/promo/make_android.py）。應用程式內容 10 項、商店設定、商店資訊（素材已標 AI 生成）都已完成。
 - 第一個 AAB 要手動上傳 Play Console；之後可接 Codemagic 自動上傳（需服務帳號 JSON）
 
 ## 廣告設計（1.1 起，已上線）
