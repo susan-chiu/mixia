@@ -50,6 +50,21 @@
       bg: ['classroom', 'window', 'screen', 'museum', 'dawn'],
       face: ['ming', 'yu', 'k'],
       photo: ['p1', 'p2', 'p3', 'p4', 'p5']
+    },
+    lastclass: {
+      bg: ['stairs', 'classroom', 'radio', 'board', 'roof'],
+      face: ['kq', 'yx', 'xy', 'zz', 'qq', 'qq2'],
+      photo: ['ph1', 'ph2', 'ph3', 'ph4', 'ph5', 'ph6']
+    },
+    redline: {
+      bg: ['road', 'hall', 'room', 'temple', 'well', 'door'],
+      face: ['ya', 'kai', 'zhen', 'by', 'ama', 'xl'],
+      photo: ['r1', 'r2', 'r3', 'r4', 'r5', 'r6']
+    },
+    nightshift: {
+      bg: ['gate', 'guard', 'line', 'cctv', 'warehouse', 'dawn'],
+      face: ['yc', 'hao', 'mina', 'hei', 'lin', 'lin2'],
+      photo: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6']
     }
   };
   var a = ART[id];

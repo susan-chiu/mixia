@@ -1,6 +1,6 @@
 /* 謎匣 1.1：AdMob 獎勵式廣告（App 專用，網頁版不會載入）
    ・提示：免費 3 次；用完後看一段短片再換 3 次
-   ・第柒～拾匣：看一段短片永久開啟（存在 localStorage，ux.js 會一起備份）
+   ・第柒～拾參匣：看一段短片永久開啟（存在 localStorage，ux.js 會一起備份）
    ・廣告載不到、外掛不存在、出錯 → 一律放行，不讓廣告擋住內容
    ・ATT：先跳自製說明，再跳系統追蹤授權視窗（只問一次）
    不放插頁廣告。 */
@@ -26,7 +26,7 @@
   };
   var LIVE_IDS = platform === 'android' ? ANDROID_IDS : IOS_IDS;
   var FREE_HINTS = 3, HINTS_PER_AD = 3;
-  var LOCKED = { nightmare: '第零節', haunt: '鬼屋客滿', loop: '重來的星期五', eighth: '第八節課' };
+  var LOCKED = { nightmare: '第零節', haunt: '鬼屋客滿', loop: '重來的星期五', eighth: '第八節課', lastclass: '第七節課', redline: '紅線', nightshift: '夜班' };
   var K_CREDIT = 'mixia_hint_credits', K_ATT = 'mixia_att_asked', K_UNLOCK = 'mixia_unlock_';
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
