@@ -869,9 +869,10 @@ function renderEnd(st){
 function renderFinale(){
   const used=Object.values(S.hints).reduce((a,b)=>a+(b||0),0);
   const lost=COMPANIONS.filter(([k])=>S.ch['lost_'+k]);
-  const allClues=S.ch.clue_gate&&S.ch.clue_wave&&S.ch.clue_booth&&S.ch.zhe==='hold'&&!S.deaths;
+  const clueAll=S.ch.clue_gate&&S.ch.clue_wave&&S.ch.clue_booth&&S.ch.zhe==='hold';
   let E;
-  if(S.ch.final==='truth'&&allClues)E=['隱藏結局','我在裡面','你說出真相，把稿子的最後一行寫完。錄音機的紅燈熄了。你以為自己一直在門外找人，這時才發現，你一直坐在隔音室的椅子上。'];
+  if(S.ch.final==='truth'&&clueAll&&!S.deaths)E=['隱藏結局','我在裡面','你說出真相，把稿子的最後一行寫完。錄音機的紅燈熄了。你以為自己一直在門外找人，這時才發現，你一直坐在隔音室的椅子上。'];
+  else if(S.ch.final==='lie2'&&clueAll)E=['結局一','如實','你沒有說出口。錄音機的紅燈亮著，替你把那一行寫完：是你把門鎖上的。婉晴的名字從失蹤名單上被劃掉。你的聲音留在錄音機裡，成為《夜聽》的新一集。'];
   else if(S.ch.final==='truth')E=['結局一','如實','你說出真相。婉晴的名字從失蹤名單上被劃掉。你的聲音留在錄音機裡，成為《夜聽》的新一集。'];
   else if(lost.length)E=['結局三','只剩錄音','你錄完了那一集。阿哲的名字從群組裡消失了，沒有人記得他來過。只剩下錄音檔留在雲端。'];
   else E=['結局二','下一集','你繼續錄《夜聽》。婉晴的名字從學校名單上被劃掉，第七集準時開播。'];
