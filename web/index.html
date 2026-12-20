@@ -229,6 +229,9 @@ const ICONS={
  loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
  glass:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M4 12h16"/><path d="M14 7l3 3"/>',
  cam:'<rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/><circle cx="6" cy="10" r="1" fill="currentColor" stroke="none"/>',
+ book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+ thread:'<path d="M4 20c4-2 3-7 7-8s4 5 9 3"/><circle cx="5" cy="6" r="2"/><path d="M7 6c5 0 8 2 8 6"/>',
+ factory:'<path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
  film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>'
 };
 const ico=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
@@ -275,8 +278,24 @@ const GAMES=[
   blurb:'星期五的第八節輔導課，再一分鐘就放學了。可是時鐘停在 17:29，同學一直重複同樣的話，窗外的操場，到了晚上就不見了。',facts:'5 章 · 6 道謎題 · 4 種重置 · 2 種結局 + 稱號 · 難度 ★★★★',
   start:'上課',cont:'回到教室',endings:['下課','第八節','未來的旅人'],hiddenEnding:'未來的旅人',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0e161e"/><rect x="10" y="14" width="84" height="100" fill="#22262c" stroke="#5ae0ff" stroke-width="2" opacity=".9"/><rect x="18" y="22" width="68" height="26" fill="#1f3128"/><text x="52" y="40" text-anchor="middle" font-family="serif" font-size="9" fill="#e8e2d6">第八節</text>${[0,1,2].map(i=>`<circle cx="${28+i*24}" cy="70" r="6" fill="#4a4c54"/><rect x="${20+i*24}" y="78" width="16" height="10" fill="#3a3024"/>`).join('')}<circle cx="82" cy="100" r="8" fill="#f4f0e6"/><text x="52" y="128" text-anchor="middle" font-family="monospace" font-size="7" fill="#5ae0ff">No.0902 · 2026</text></svg>`},
- {id:'next',no:'拾壹',icon:'lock',short:'敬請期待',title:'上鎖的抽屜',tag:'尚未開啟',fear:0,acc:'#95a1b7',locked:true,
-  blurb:'第十一個抽屜還鎖著。可是昨天晚上，有人聽見它自己動了一下。',facts:'— · — · —',
+ {id:'lastclass',no:'拾壹',icon:'book',short:'第七節課',title:'第七節課',tag:'校園怪談 · 同伴會消失 · 高難度',fear:4,acc:'#a59cff',fg:'#100c24',btnBg:'#7f74e0',href:'g/lastclass.html',save:'lastclass',
+  blurb:'期末考前一晚，五個人偷偷留在學校溫書。停電之後，只有六層樓的教學大樓多出了第七層。每解開一間教室，點名簿上就會劃掉一個名字。',facts:'5 章 · 5 道謎題 · 4 種被點名 · 3 種結局 + 稱號 · 難度 ★★★★',
+  start:'走上七樓',cont:'回到七樓',endings:['下課鐘','空位','新同學','風紀股長'],hiddenEnding:'風紀股長',
+  cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0e0c16"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${18+i*6}" y="${116-i*14}" width="${68-i*8}" height="6" fill="#26223a"/>`).join('')}<rect x="38" y="10" width="28" height="14" rx="2" fill="#a59cff"/><text x="52" y="21" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#100c24">7-1</text><rect x="70" y="30" width="16" height="7" fill="#2aff8a" opacity=".6"/><text x="52" y="132" text-anchor="middle" font-family="monospace" font-size="7" fill="#a59cff">1996 · 3-2</text></svg>`},
+ {id:'redline',no:'拾貳',icon:'thread',short:'紅線',title:'紅線',tag:'台灣民俗 · 同伴會被帶走 · 高難度',fear:5,acc:'#ff5a5a',fg:'#ffffff',btnBg:'#c8323a',href:'g/redline.html',save:'redline',
+  blurb:'暑假，你回到外婆在山邊的老家，路上順手撿起一個紅包。那天晚上，全村都在準備一場冥婚，紅包裡的八字，是你的。',facts:'5 章 · 5 道謎題 · 5 種被帶走 · 3 種結局 + 稱號 · 難度 ★★★★',
+  start:'回外婆家',cont:'回到老家',endings:['良辰','空房','新娘','解鈴人'],hiddenEnding:'解鈴人',
+  cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#140a0c"/><path d="M0 96 Q30 70 52 84 T104 72 V136 H0Z" fill="#2a1a1c"/><rect x="40" y="58" width="24" height="34" fill="#b8202a"/><path d="M36 58 L52 48 L68 58Z" fill="#d8323a"/><rect x="20" y="104" width="16" height="10" fill="#e8323a"/><path d="M28 104 C40 80 50 70 46 58" stroke="#ff5a5a" stroke-width="1.6" fill="none"/><text x="52" y="130" text-anchor="middle" font-family="serif" font-size="9" fill="#ff5a5a">庚寅年</text></svg>`},
+ {id:'nightshift',no:'拾參',icon:'factory',short:'夜班',title:'夜班',tag:'廢棄工廠 · 同伴會消失 · 高難度',fear:4,acc:'#cfd86a',fg:'#14160a',btnBg:'#a8b048',href:'g/nightshift.html',save:'nightshift',
+  blurb:'四個探險網紅半夜闖進停工 17 年的電子工廠開直播。生產線還在自己運轉，排程表上的夜班工單，寫的是他們的名字。',facts:'5 章 · 5 道謎題 · 5 種被排班 · 3 種結局 + 稱號 · 難度 ★★★★',
+  start:'開始直播',cont:'回到工廠',endings:['下班','缺勤','接班','模範員工'],hiddenEnding:'模範員工',
+  cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0c0e0c"/><path d="M0 100 L104 82 L104 94 L0 116Z" fill="#2a302a"/>${[0,1,2,3].map(i=>`<rect x="${10+i*24}" y="16" width="16" height="4" fill="#e8f8d0" opacity=".45"/>`).join('')}<rect x="62" y="48" width="30" height="36" rx="3" fill="#3a3e34"/><circle cx="77" cy="62" r="9" fill="#e8e2c8"/><rect x="8" y="10" width="26" height="11" rx="3" fill="#ff3d4a"/><text x="21" y="18.5" font-family="monospace" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">LIVE</text><text x="52" y="130" text-anchor="middle" font-family="monospace" font-size="8" fill="#cfd86a">22:00 → 06:00</text></svg>`},
+  {id:'narrator',no:'拾肆',icon:'radio',short:'旁白',title:'旁白',tag:'校園心理 · 同伴會消失 · 有驚嚇',fear:3,acc:'#ff7a6b',fg:'#1a0a08',btnBg:'#e0604f',href:'g/narrator.html',save:'narrator',
+  blurb:'你是《夜聽》的主持人。三週前，學姐婉晴失蹤了。你錄下一集又一集，告訴大家她在圖書館，在外面，不用擔心。',facts:'5 章 · 4 道謎題 · 1 種被留下 · 4 種結局 · 難度 ★★★',
+  start:'開始錄音',cont:'繼續錄音',endings:['如實','下一集','只剩錄音','我在裡面'],hiddenEnding:'我在裡面',
+  cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#0c0a0e"/><rect x="40" y="30" width="24" height="40" rx="12" fill="#2a2430"/><path d="M28 60 q0 26 24 26 q24 0 24-26" stroke="#8a7a86" stroke-width="3" fill="none"/><rect x="50" y="86" width="4" height="16" fill="#8a7a86"/><circle cx="52" cy="48" r="4" fill="#ff5a4a"/><circle cx="52" cy="48" r="9" fill="#ff5a4a" opacity=".2"/><rect x="18" y="112" width="68" height="3" fill="#3a2e34"/><text x="52" y="130" text-anchor="middle" font-family="serif" font-size="9" fill="#ff7a6b">REC</text></svg>`},
+ {id:'next',no:'拾伍',icon:'lock',short:'敬請期待',title:'上鎖的抽屜',tag:'尚未開啟',fear:0,acc:'#95a1b7',locked:true,
+  blurb:'第十五個抽屜還鎖著。可是昨天晚上，有人聽見它自己動了一下。',facts:'— · — · —',
   cover:`<svg viewBox="0 0 104 136" aria-hidden="true"><rect width="104" height="136" fill="#2a1c12"/><rect x="12" y="34" width="80" height="68" rx="4" fill="#3b2a1f" stroke="#5a4232" stroke-width="3"/><rect x="12" y="34" width="80" height="16" fill="#4a3424"/><rect x="44" y="60" width="16" height="20" rx="3" fill="#1a120c"/><circle cx="52" cy="68" r="3" fill="#ff4a4a"/><circle cx="52" cy="68" r="7" fill="#ff4a4a" opacity=".25"/><text x="52" y="122" font-family="serif" font-size="11" fill="#95a1b7" text-anchor="middle">尚未開啟</text></svg>`}
 ];
 const ENDING_CLUES={
@@ -289,11 +308,15 @@ const ENDING_CLUES={
  nightmare:{'早安':'最後，對鏡子裡的自己好一點。','今晚見':'最後，假裝沒看到鏡子裡的她。','清醒夢大師':'不看提示，也一次都沒困在夢裡。'},
  haunt:{'年度熟客':'約好明年還要開鬼屋。','閉館':'把家政教室封起來。','最強總指揮':'不看提示，也沒有任何人被留下。'},
  loop:{'星期六':'幫她把筆記本好好收著。','第 49 次':'把筆記本丟掉。','時間守護者':'不看提示，一次都不重來。'},
- eighth:{'下課':'推開那扇門。','第八節':'回頭，回到教室。','未來的旅人':'不看提示，時間一次都沒被重置。'}
+ eighth:{'下課':'推開那扇門。','第八節':'回頭，回到教室。','未來的旅人':'不看提示，時間一次都沒被重置。'},
+ lastclass:{'下課鐘':'三個同學都平安，鐘聲響完前離開七樓。','空位':'有同學沒能留下來。','新同學':'鐘聲響起時，留在七樓陪她。','風紀股長':'不看提示、不被點名，所有人平安下課。'},
+ redline:{'良辰':'三個人都平安，最後把紅線交給轎子。','空房':'有人沒能回家。','新娘':'轎子要走時，掀開轎簾。','解鈴人':'不看提示、不被帶走，所有人平安回家。'},
+ nightshift:{'下班':'三個隊友都平安，最後幫組長打下班卡。','缺勤':'有隊友沒能離開工廠。','接班':'簽完交接表就往大門跑。','模範員工':'不看提示、不被排班，所有人平安下班。'},
+ narrator:{'如實':'在稿子的最後一行，寫下真相。','下一集':'在稿子的最後一行，寫下謊話。','只剩錄音':'讓阿哲去找劉伯，之後一直說謊。','我在裡面':'攔住阿哲，找到門禁、波形、密碼三個線索，最後寫下真相。'}
 };
 const DEATH_NAMES={door:'開門',answer:'回應',hesitate:'猶豫',redvest:'紅背心',follow:'灰衣房務員',dark:'沒電',voice:'點名',mirror:'回頭',exit:'最後一眼'};
 const DEATH_HINT={door:'第一章',answer:'第一章',hesitate:'第一章',redvest:'第二章',follow:'第二章',dark:'第三章',voice:'第三章',mirror:'第四章',exit:'最終章'};
-const WHISPERS=['第十一個抽屜，昨天晚上好像動了一下。','時鐘停在 17:29，放學鐘一直沒響。','12:10 的鐘聲一響，一切又重來了。','鐘聲每 9 分鐘響一次。','售票箱裡，多了 47 枚舊硬幣。','點名的時候，多了一個人。','聊天室裡，有一個帳號比畫面早了 10 秒。','你確定，剛剛只有你一個人在看嗎？','23:00 了。收音機，又亮了。','別回頭。它就在你後面。','規則，有幾條是假的。','末班車上，少了一個人。','社辦裡，為什麼多了一張椅子？','有人在敲你的螢幕。'];
+const WHISPERS=['第十五個抽屜，昨天晚上好像動了一下。','點名簿上，還有一格是空白的。','路邊有一個紅包，千萬不要撿。','夜班的工單上，寫著你的名字。','時鐘停在 17:29，放學鐘一直沒響。','12:10 的鐘聲一響，一切又重來了。','鐘聲每 9 分鐘響一次。','售票箱裡，多了 47 枚舊硬幣。','點名的時候，多了一個人。','聊天室裡，有一個帳號比畫面早了 10 秒。','你確定，剛剛只有你一個人在看嗎？','23:00 了。收音機，又亮了。','別回頭。它就在你後面。','規則，有幾條是假的。','末班車上，少了一個人。','社辦裡，為什麼多了一張椅子？','有人在敲你的螢幕。'];
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -417,7 +440,7 @@ function boxView(){
     action=`<div class="prog"><div class="row"><span>${endTxt}</span><span>${p.started?Math.min(5,p.chap)+' / 5 章':''}</span></div><div class="bar"><i style="width:${Math.min(100,p.pct)}%;background:${g.acc};box-shadow:0 0 8px ${g.acc}"></i></div></div>
      <a class="cta" href="${g.href}" style="background:${g.btnBg||g.acc};color:${g.fg}">${ico('play')}${label}</a>`;
   }
-  return resumeView()+`<section class="box" aria-label="劇本抽屜"><div class="box-h"><span>${ico('key')}選一個抽屜</span><span>NO. 001–011</span></div><div class="drawers">${drawers}</div></section>
+  return resumeView()+`<section class="box" aria-label="劇本抽屜"><div class="box-h"><span>${ico('key')}選一個抽屜</span><span>NO. 001–${String(GAMES.length).padStart(3,"0")}</span></div><div class="drawers">${drawers}</div></section>
   <article class="card">
     <div class="cover poster${g.video?' photo':''}" id="cover">${T?T.posterSVG(g.id,g.locked?'即將上映':g.title):g.cover}<div class="nz"></div><div class="gen"><span>生成中</span><b>0%</b></div>
       ${!g.locked&&T?`<button class="play" id="playTr" aria-label="播放《${esc(g.title)}》預告"><i>${ico('play')}</i>${g.video?'AI 預告片 0:'+String(g.vlen).padStart(2,'0'):'播放預告 0:'+String(T.trailerSecs(g.id)).padStart(2,'0')}</button>`:''}</div>
@@ -434,7 +457,7 @@ function endingsView(){
       ?`<div class="item"><span>${ico('check')}${e}</span><span class="chip" style="color:${g.acc}">${e===g.hiddenEnding?'隱藏':'已達成'}</span></div>`
       :`<div class="item lock${(ENDING_CLUES[g.id]||{})[e]?' clue':''}"><span>${ico('lock')}${e===g.hiddenEnding?'？？？（隱藏）':'？？？'}</span><small>未解鎖</small>${(ENDING_CLUES[g.id]||{})[e]?`<details><summary>${ico('eye')}看線索</summary>${ENDING_CLUES[g.id][e]}</details>`:''}</div>`).join('')}</div></section>`}).join('')}</div>`;
 }
-const GAME_DEATHS={"live":[["pinwheel","走向摩天輪","第二章"],["ignore","錯過的訊息","第二章"],["fakemod","迷路","第三章"],["believe","照劇本走","第四章"],["wheel","最高點","最終章"],["levers","失控","最終章"]],"seventh":[["eat","冰涼的飯糰","第二章"],["kick","被推出門的人","第二章"],["answer","回應","第三章"],["confront","拆穿","第四章"],["lookback","回頭","最終章"]],"nightmare":[["pen","寫下名字","第一章"],["stairs","往下掉","第二章"],["sleep","睡著","第三章"],["door","早安","第四章"],["stay","留下來","最終章"]],"haunt":[["open9","第九個衣櫃","第二章"],["run","在黑暗裡奔跑","第三章"],["reach","伸手","第四章"],["home","跟我回家","最終章"]],"loop":[["fan","12:10","第二章"],["roof","第十三階","最終章"],["wish","第二個願望","第四章"],["alone","一個人跑","最終章"]],"eighth":[["knock","拍打玻璃","第二章"],["sit","回到座位","第三章"],["tell","說出真相","第四章"],["stay","06:00","最終章"]]};
+const GAME_DEATHS={"live":[["pinwheel","走向摩天輪","第二章"],["ignore","錯過的訊息","第二章"],["fakemod","迷路","第三章"],["believe","照劇本走","第四章"],["wheel","最高點","最終章"],["levers","失控","最終章"]],"seventh":[["eat","冰涼的飯糰","第二章"],["kick","被推出門的人","第二章"],["answer","回應","第三章"],["confront","拆穿","第四章"],["lookback","回頭","最終章"]],"nightmare":[["pen","寫下名字","第一章"],["stairs","往下掉","第二章"],["sleep","睡著","第三章"],["door","早安","第四章"],["stay","留下來","最終章"]],"haunt":[["open9","第九個衣櫃","第二章"],["run","在黑暗裡奔跑","第三章"],["reach","伸手","第四章"],["home","跟我回家","最終章"]],"loop":[["fan","12:10","第二章"],["roof","第十三階","最終章"],["wish","第二個願望","第四章"],["alone","一個人跑","最終章"]],"eighth":[["knock","拍打玻璃","第二章"],["sit","回到座位","第三章"],["tell","說出真相","第四章"],["stay","06:00","最終章"]],"lastclass":[["answer","應聲","第一章"],["lookback","回頭","第三章"],["flash","閃光燈","第四章"],["seat","空位","最終章"]],"redline":[["burn","燒掉紅包","第一章"],["answer","應聲","第二章"],["well","井底的月亮","第三章"],["paperdoor","紙門","第四章"],["yes","到了","最終章"]],"narrator":[["walk","離開","最終章"]],"nightshift":[["card","打卡","第一章"],["oven","烘箱口","第二章"],["stairs","樓梯","第三章"],["climb","料架","第四章"],["refuse","沒人接班","最終章"]]};
 function deathsView(){
   const yd=ls('yunding_dex')||[],ids=Object.keys(DEATH_NAMES),all=ls('mixia_deaths')||{};
   const secs=[{g:GAMES.find(x=>x.id==='yunding'),list:ids.map(id=>[id,DEATH_NAMES[id],DEATH_HINT[id]]),have:yd}]
@@ -456,7 +479,7 @@ function statsView(){
   const yd=ls('yunding_dex')||[],dall=ls('mixia_deaths')||{};
   const dTot=Object.keys(DEATH_NAMES).length+Object.values(GAME_DEATHS).reduce((a,l)=>a+l.length,0);
   const dGot=yd.length+Object.keys(GAME_DEATHS).reduce((a,k)=>a+(dall[k]||[]).filter(x=>GAME_DEATHS[k].some(d=>d[0]===x)).length,0);
-  const rank=gotEnd>=totalEnd?['謎匣的主人','每一個結局，你都看過了。']:cleared>=10?['十匣之主','十個抽屜，全部打開。']:cleared>=7?['謎匣常客','抽屜裡的東西，開始認得你了。']:cleared>=4?['怪談調查員','你已經知道，有些規則是假的。']:cleared>=1?['抽屜學徒','你打開了第一個抽屜。']:['剛拿到鑰匙的人','第一個抽屜，正在等你。'];
+  const rank=gotEnd>=totalEnd?['謎匣的主人','每一個結局，你都看過了。']:cleared>=14?['匣中之主','十四個抽屜，全部打開。']:cleared>=10?['十匣之主','十個抽屜，你都打開過了。']:cleared>=7?['謎匣常客','抽屜裡的東西，開始認得你了。']:cleared>=4?['怪談調查員','你已經知道，有些規則是假的。']:cleared>=1?['抽屜學徒','你打開了第一個抽屜。']:['剛拿到鑰匙的人','第一個抽屜，正在等你。'];
   let worst='';const wk=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
   if(wk){const [gid,did]=wk.split(':'),g=GAMES.find(x=>x.id===gid);let name=did;
     if(gid==='yunding'&&DEATH_NAMES[did])name=DEATH_NAMES[did];else{const f=(GAME_DEATHS[gid]||[]).find(d=>d[0]===did);if(f)name=f[1]}
