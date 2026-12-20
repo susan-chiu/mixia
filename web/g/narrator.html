@@ -869,7 +869,7 @@ function renderEnd(st){
 function renderFinale(){
   const used=Object.values(S.hints).reduce((a,b)=>a+(b||0),0);
   const lost=COMPANIONS.filter(([k])=>S.ch['lost_'+k]);
-  const allClues=S.ch.clue_gate&&S.ch.clue_wave&&S.ch.clue_booth&&S.ch.zhe==='hold';
+  const allClues=S.ch.clue_gate&&S.ch.clue_wave&&S.ch.clue_booth&&S.ch.zhe==='hold'&&!S.deaths;
   let E;
   if(S.ch.final==='truth'&&allClues)E=['隱藏結局','我在裡面','你說出真相，把稿子的最後一行寫完。錄音機的紅燈熄了。你以為自己一直在門外找人，這時才發現，你一直坐在隔音室的椅子上。'];
   else if(S.ch.final==='truth')E=['結局一','如實','你說出真相。婉晴的名字從失蹤名單上被劃掉。你的聲音留在錄音機裡，成為《夜聽》的新一集。'];
