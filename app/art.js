@@ -65,6 +65,11 @@
       bg: ['gate', 'guard', 'line', 'cctv', 'warehouse', 'dawn'],
       face: ['yc', 'hao', 'mina', 'hei', 'lin', 'lin2'],
       photo: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6']
+    },
+    narrator: {
+      bg: ['bedroom', 'gate', 'hall', 'studio', 'booth', 'end'],
+      face: ['xiaopei', 'zhe', 'wanqing'],
+      photo: ['gatelog', 'waveform', 'polaroid', 'booth_door', 'script']
     }
   };
   var a = ART[id];

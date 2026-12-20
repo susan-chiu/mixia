@@ -26,9 +26,10 @@
     eighth: '時鐘停在 17:29。第八節課，還沒下課。',
     lastclass: '點名簿上，還有一格是空白的。七樓的燈，又亮了。',
     redline: '山上的嗩吶聲又響了。路邊，有一個紅包。',
-    nightshift: 'L3 的生產線又自己動了。今晚的夜班，排了你的名字。'
+    nightshift: 'L3 的生產線又自己動了。今晚的夜班，排了你的名字。',
+    narrator: '你錄的每一集，都在替她說謊。隔音室的門，今晚又響了一下。'
   };
-  var GENERIC = ['第十四個抽屜，昨天晚上好像動了一下。', '有一個抽屜，你還沒打開。', '謎匣裡傳來敲門聲。'];
+  var GENERIC = ['第十五個抽屜，昨天晚上好像動了一下。', '有一個抽屜，你還沒打開。', '謎匣裡傳來敲門聲。'];
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

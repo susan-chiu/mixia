@@ -131,7 +131,7 @@
     if (document.querySelector('.ux-ov')) return;
     var i = 0, ov = document.createElement('div'); ov.className = 'ux-ov mid'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '新手引導');
     var pages = [
-      ['01 / 03', '歡迎打開謎匣', '<p>十三個抽屜，十三個故事。</p><p>讀線索、解謎題、做選擇。<br>選錯了，就<b>重來</b>。</p>'],
+      ['01 / 03', '歡迎打開謎匣', '<p>十四個抽屜，十四個故事。</p><p>讀線索、解謎題、做選擇。<br>選錯了，就<b>重來</b>。</p>'],
       ['02 / 03', '卡關了也不用怕', '<p>畫面上方有<b>「提示」</b>，每一題都有三段提示，最後一段會直接告訴你答案。</p><p><b>「選擇章節」</b>可以回到玩過的章節。</p>'],
       ['03 / 03', '你想要多嚇？', '<p>有些故事會有突然跳出來的畫面。<br>之後隨時可以在首頁右上角的<b>設定</b>裡改。</p>' + '<div style="margin:14px 0 4px">' + seg('scare', [['full', '完整驚嚇'], ['soft', '溫和模式']], S.scare) + '</div><p style="font-size:13px;color:#9a93ad;margin-top:12px">建議戴耳機。第一次玩，可以從<b>參《末班捷運》</b>開始：純推理、不會死亡。</p>']
     ];

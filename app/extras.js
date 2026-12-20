@@ -9,7 +9,7 @@
     ['1996', '1996 的訊號'], ['yunding', '雲頂旅社住宿須知'], ['metro', '末班捷運'],
     ['wonders', '校園七大不可思議'], ['live', '幽靈直播'], ['seventh', '第七個人'],
     ['nightmare', '第零節'], ['haunt', '鬼屋客滿'], ['loop', '重來的星期五'], ['eighth', '第八節課'],
-    ['lastclass', '第七節課'], ['redline', '紅線'], ['nightshift', '夜班']
+    ['lastclass', '第七節課'], ['redline', '紅線'], ['nightshift', '夜班'], ['narrator', '旁白']
   ];
   var C0 = window.Capacitor;
   var ANDROID = !!(C0 && C0.getPlatform && C0.getPlatform() === 'android');
@@ -95,7 +95,7 @@
       x.fillStyle = tg; x.fillRect(0, 0, W, 260);
       x.textBaseline = 'alphabetic'; x.textAlign = 'left';
       x.fillStyle = '#e9e1c8'; x.font = '900 56px ' + SERIF; x.fillText('謎匣', 80, 140);
-      x.fillStyle = 'rgba(233,225,200,.6)'; x.font = '500 30px ' + SANS; x.fillText('十三個抽屜，十三個恐怖解謎故事', 80, 192);
+      x.fillStyle = 'rgba(233,225,200,.6)'; x.font = '500 30px ' + SANS; x.fillText('十四個抽屜，十四個恐怖解謎故事', 80, 192);
       var y = 1300;
       x.fillStyle = '#d9a441'; x.font = '600 40px ' + SERIF; x.fillText('第' + NO[me] + '匣', 80, y);
       y += 120; x.fillStyle = '#f2ecdc'; x.font = '900 96px ' + SERIF;

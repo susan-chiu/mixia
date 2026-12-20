@@ -144,6 +144,17 @@ const BG={
  'nightshift_n3':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/nightshift_n3.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
  'nightshift_n4':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/nightshift_n4.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
  'nightshift_n5':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/nightshift_n5.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_bedroom':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_bedroom.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_gate':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_gate.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_hall':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_hall.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_studio':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_studio.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_booth':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_booth.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_end':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_bg_end.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_gatelog':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_gatelog.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_waveform':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_waveform.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_polaroid':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_polaroid.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_booth_door':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_booth_door.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
+'narrator_script':()=>`<rect width="360" height="640" fill="#000"/><image href="v/art/narrator_script.jpg" x="0" y="0" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>`,
  locked:()=>`<rect width="360" height="640" fill="#1a120c"/><rect x="50" y="160" width="260" height="240" rx="10" fill="#3b2a1f" stroke="#5a4232" stroke-width="8"/><rect x="50" y="160" width="260" height="56" fill="#4a3424"/><rect x="160" y="250" width="40" height="56" rx="8" fill="#140d08"/><circle cx="180" cy="272" r="7" fill="#ff4a4a"/><circle cx="180" cy="272" r="22" fill="#ff4a4a" opacity=".25"/><path d="M0 120 L360 460 M0 460 L360 120" stroke="#8a8a92" stroke-width="10" stroke-dasharray="18 8" opacity=".55"/>`
 };
 const bgSVG=k=>`<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(BG[k]||BG.locked)()}</svg>`;
@@ -276,7 +287,17 @@ const DATA={
    {bg:'nightshift_n3',fx:'redpulse',cap:['直播留言一直洗版：','[他在你們後面]。'],red:1},
    {bg:'nightshift_warehouse',fx:'dust',cap:['2009 年的夜班，','[一直沒有人交接]。']},
    {bg:'nightshift_dawn',cap:['06:00 之前，','有人要[打下班卡]。']}]},
- 'next':{acc:'#95a1b7',tagline:'第十四個抽屜，昨晚動了一下',tags:['\u5373\u5c07\u4e0a\u6620'],poster:{bg:'locked',chars:[]},eps:[],shots:[]}
+ 'narrator':{acc:'#ff7a6b',tagline:'你錄的每一集，都在替她說謊',tags:['校園','錄音','多結局'],
+  poster:{bg:'narrator_studio',img:'v/narrator_poster.jpg',chars:[]},
+  eps:[['開錄','錄完第六集，你把五集的日期排好'],['門禁','小霈的卡，十點四十分還在學校'],['剪掉的十七分鐘','補錄的波形中間，有一段空白'],['隔音室','那扇門的密碼，是婉晴的生日'],['旁白','稿子的最後一行，你要寫什麼']],
+  shots:[
+   {bg:'narrator_bedroom',cap:['你每晚錄《夜聽》，','告訴大家[她在圖書館]。']},
+   {bg:'narrator_gatelog',fx:'flicker',cap:['門禁紀錄上，','你的卡[十點四十分]還在學校。']},
+   {bg:'narrator_studio',cap:['錄音室的波形裡，','有一段[剪掉的十七分鐘]。']},
+   {bg:'narrator_booth',fx:'redpulse',cap:['隔音室的門，','鎖著[你不敢承認的事]。'],red:1},
+   {bg:'narrator_polaroid',fx:'dust',cap:['錄音機自己開始播放，','留在裡面的，[是你]。']},
+   {bg:'narrator_end',cap:['你的聲音，','成為下一集的[旁白]。']}]},
+ 'next':{acc:'#95a1b7',tagline:'第十五個抽屜，昨晚動了一下',tags:['\u5373\u5c07\u4e0a\u6620'],poster:{bg:'locked',chars:[]},eps:[],shots:[]}
 };
 const shotLen=s=>1700+s.cap.length*1400;
 function trailerSecs(id){const d=DATA[id];return d?Math.round((d.shots.reduce((a,s)=>a+shotLen(s),0)+3000)/1000):0}

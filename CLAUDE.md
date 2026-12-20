@@ -1,6 +1,6 @@
 # 謎匣 Mixia
 
-青少年（13+）恐怖／懸疑解謎 App，十三個獨立故事。作者 Susan（邱鈺珊），台灣高雄。
+青少年（13+）恐怖／懸疑解謎 App，十四個獨立故事。作者 Susan（邱鈺珊），台灣高雄。
 網頁內容用 Capacitor 包成 iOS App，已在 App Store 上架。
 
 **跟 Susan 說話一律用繁體中文，結論先講，句子短。她不是工程師，不要丟程式碼給她看，
@@ -41,9 +41,10 @@ codemagic.yaml  CI：ios-release 建 IPA 上 TestFlight；android-release 建已
 store/          上架文案、審查備註、截圖
 ```
 
-十三個故事的 id（順序即首頁抽屜順序）：
-`1996` `yunding` `metro` `wonders` `live` `seventh` `nightmare` `haunt` `loop` `eighth` `lastclass` `redline` `nightshift`
+十四個故事的 id（順序即首頁抽屜順序）：
+`1996` `yunding` `metro` `wonders` `live` `seventh` `nightmare` `haunt` `loop` `eighth` `lastclass` `redline` `nightshift` `narrator`
 
+2026-12-20 新增拾肆《旁白》`narrator`：校園心理，五章，同伴阿哲可能消失，四結局（隱藏結局「我在裡面」）。圖 16 張，劇本在 Claude Docs「謎匣恐怖劇本：第拾肆匣《旁白》」；原始檔 /home/claude/work/stories/narrator.js，已登記首頁、art、廣告、提醒、預告分鏡。
 2026-12-19 新增拾壹《第七節課》`lastclass`、拾貳《紅線》`redline`、拾參《夜班》`nightshift`：
 - 以 eighth.html 引擎產生（產生腳本與劇本原始檔在 /home/claude/work/build_story.py、stories/*.js，不在版控；之後直接改 g/*.html 也可以）
 - 新機制：限時選擇選錯或超時，同伴會消失（S.ch.lost_xxx），影響三種結局；台詞可用 `unless:'lost_xx'`／`when:'lost_xx'`
@@ -147,7 +148,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 ## 廣告設計（1.1 起，已上線）
 
 - 提示：免費 3 次，用完看一段獎勵式廣告再換 3 次
-- 解鎖：第柒～拾參匣（`nightmare` `haunt` `loop` `eighth` `lastclass` `redline` `nightshift`）看一段廣告永久開啟
+- 解鎖：第柒～拾肆匣（`nightmare` `haunt` `loop` `eighth` `lastclass` `redline` `nightshift` `narrator`）看一段廣告永久開啟
 - 第壹～陸匣完全免費
 - 沒有插頁廣告、沒有橫幅（Susan 決定的，不要自己加回來）
 - ATT：先跳自製說明畫面再跳系統追蹤授權視窗，只問一次
