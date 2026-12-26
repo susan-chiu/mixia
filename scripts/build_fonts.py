@@ -7,6 +7,8 @@ App 離線時也會顯示原本的恐怖字體，而且不用連 Google Fonts。
   pip install fonttools brotli
   python3 scripts/build_fonts.py node_modules/@fontsource
 新增故事或改文字後重跑一次，再 commit web/fonts/。
+注意（2026-12-26）：新版 @fontsource 的切片少了「！？：（）①▲」等標點，重跑後字數會變少。
+跑完一定要比對新舊字型的字數；變少就還原，只把缺的字用 Merger 併進舊字型。
 """
 import glob, os, re, shutil, sys, tempfile
 from fontTools.ttLib import TTFont
