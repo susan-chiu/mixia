@@ -164,7 +164,8 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 ## 待辦（1.3）
 
-- App Store Connect 建 5 個新成就（store/gamecenter.md「下一版」那節），再升 MARKETING_VERSION 到 1.3 建版
+- （已完成 12/26）5 個新成就已建好、1.3 已打包上 TestFlight（Codemagic #19）
+- Susan 試裝 1.3 → 1.2 上架後，App Store Connect 新增 1.3 版本（填 store/listing.md 的 1.3 更新內容、行銷 URL、勾 Game Center）→ 成就加進同一批 → 她說「送」才送
 - 1.2 上架後等 24 小時以上，AdMob 按「檢查更新」確認 app-ads.txt 驗證通過（iOS 靠版本頁的「行銷 URL」，已上架版本不能改，只能跟新版本送）
 - build 含 Game Center 授權，版本頁一定要勾 Game Center 才能送審
 
