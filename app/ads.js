@@ -119,7 +119,7 @@
     if (b && !b.dataset.mxLabeled && credits() <= 0) { b.dataset.mxLabeled = '1'; b.textContent = '看短片換 ' + HINTS_PER_AD + ' 次提示'; }
   }
 
-  /* ---------- 第柒～拾匣 ---------- */
+  /* ---------- 第柒～拾肆匣 ---------- */
   function lockedId(a) {
     var m = /g\/([a-z0-9]+)\.html/.exec(a.getAttribute('href') || '');
     return m && LOCKED[m[1]] && !get(K_UNLOCK + m[1]) ? m[1] : null;

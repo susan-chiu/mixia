@@ -100,7 +100,7 @@ npx cap sync ios                   # 同步到 Xcode 專案
 
 ### 版本與建置
 
-- `MARKETING_VERSION` 在 `ios/App/App.xcodeproj/project.pbxproj`，手動改（目前 1.2）
+- `MARKETING_VERSION` 在 `ios/App/App.xcodeproj/project.pbxproj`，手動改（目前 1.3）；Android 是 codemagic.yaml 的 VERSION_NAME
 - **版本號一旦被 Apple 核准就不能再上傳同號的 build**，要先升版號再建置
 - iOS 最低版本 15.0（Codemagic 用 `xcode: latest`，Xcode 27 起不收 14.0）
 - build 號由 Codemagic 自動抓 TestFlight 最新號 +1，不用手改
@@ -160,6 +160,7 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 - 1.0：已上架
 - 1.1（build 4）：已上架，含 AdMob 獎勵式廣告、ATT；App Store Connect 的「App 隱私權」已宣告追蹤
 - 1.2（build 12）：**2026-12-26 送審，等待審查，通過後自動上架**。十四個故事、17 個 Game Center 成就、8 張新截圖、行銷 URL（給 AdMob 驗證 app-ads.txt）；中國大陸兩份聲明都答「否」並保留供應。內容：新封面 9 張、驚嚇圖 6 張、貳參伍陸柒捌六支預告片與驚嚇音效、iOS 15 最低版本
+- 1.3：開發中（2026-12-26 起）。新增 5 個 Game Center 成就（四個新故事＋十四個抽屜）。1.2 還在審查，App Store Connect 要等 1.2 上架後才能新增 1.3 版本
 
 ## 待辦（1.3）
 
