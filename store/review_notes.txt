@@ -1,33 +1,28 @@
-Thank you for reviewing 謎匣 (Riddle Box). Answers to your questions:
+Thank you for reviewing 謎匣 (Riddle Box) 1.2.
 
-1. Screen recording
-The attached file mixia_review_recording.mp4 (about 3 minutes) was captured on a physical iPhone running the latest iOS. It starts from launching the app from the Home Screen (launch screen) and shows the typical user flow: the home screen with the 10 story drawers, opening Story 1 "1996 的訊號" (story page and trailer), starting Chapter 1 (in-story video clip and story text), and Chapter 2 where the player reads the clues and solves a 4-digit code-lock puzzle to continue. The app has no account registration, login, account deletion, user-generated content, in-app purchases or paid content.
+1. What is new
+Four new stories (11-14), new illustrations and trailers, dialogue log, auto-play, read-aloud, play statistics, a share image on the ending screen and optional evening reminders.
 
 2. Purpose and target audience
-謎匣 is an offline, story-driven horror/mystery puzzle game for teenagers (13+) and adults who enjoy interactive fiction. It contains 10 original stories ("drawers"). Players read clues, compare evidence and solve puzzles (code locks, timeline reasoning) to move the story forward, and make timed choices that lead to multiple endings. The value: a complete reading-and-puzzle experience that trains careful reading and logical reasoning, playable anywhere without an internet connection.
+謎匣 is an offline, story-driven horror/mystery puzzle game for teenagers (13+) and adults who enjoy interactive fiction. It contains 14 original stories ("drawers"). Players read clues, solve puzzles and make timed choices that lead to multiple endings. In stories 11-14, companions may disappear when time runs out.
 
 3. How to access the main features
-No login, account or sample files are required.
-- Launch the app and tap any drawer on the home screen, then tap the play/start button on the card.
-- Inside a story, tap the first (highlighted) button to begin. Tap the text area to continue.
-- Puzzles: enter the answer in the input box. The toolbar at the top has a Hint (提示) button, Sound (音效) toggle and Chapter Select (選擇章節).
-- Endings and deaths are recorded on the home screen tabs (結局 / 死亡圖鑑).
+No login, account or sample files are required. There is no registration, user-generated content or in-app purchase.
+- Tap any drawer on the home screen, then the start button on the card.
+- Inside a story, tap the highlighted button to begin and tap the text area to continue.
+- Puzzles: enter the answer in the input box. The toolbar has Hint (提示), Sound (音效) and Chapter Select (選擇章節).
 
-4. External services, tools or platforms
-- Google AdMob (Google Mobile Ads SDK) for optional rewarded video ads only. Stories 1-6 are completely free. Each story gives 3 free hints; after that the player may watch a short rewarded video for 3 more hints. Stories 7-10 can be unlocked permanently by watching one rewarded video. There are no interstitial or banner ads. If no ad is available (for example during review), the hint or story is granted anyway, so no content is ever blocked.
-- App Tracking Transparency: before the system prompt, a short in-app explanation screen is shown once. Declining tracking does not limit any feature.
-- The share button on a story's ending screen creates an ending image and opens the standard iOS share sheet (Capacitor Share and Filesystem plugins). Photo library access is used only if the user chooses "Save Image" there.
-- Game Center (optional): achievements for finishing stories and collecting endings. The game is fully playable without signing in to Game Center.
-- Local notifications (optional, opt-in): after the player finishes a story, the app asks once whether they want an occasional evening reminder (9:30 pm, only if the app has not been opened for a few days). It can be turned off in Settings (設定 › 晚上提醒). Notifications are scheduled on the device; no server or push service is used.
-- Read-aloud (optional): story lines can be read aloud with the device's built-in text-to-speech; nothing is sent off the device.
-- In-app rating: the standard system review prompt (SKStoreReviewController) may appear after finishing a story, at most once every 60 days.
-- No login, server, analytics, payment or AI service is used. All stories, images, audio and videos are bundled in the app. Fonts are bundled under the SIL Open Font License. Game progress is stored only on the device.
+4. External services
+- Google AdMob, optional rewarded video ads only. Stories 1-6 are free. Each story gives 3 free hints; a short rewarded video gives 3 more. Stories 7-14 are each unlocked permanently by one rewarded video. There are no interstitial or banner ads. If no ad is available (for example during review), the hint or story is granted anyway, so no content is blocked.
+- App Tracking Transparency: a short explanation screen is shown once before the system prompt. Declining does not limit any feature.
+- Game Center (optional): 17 achievements for stories 1-10 and the death collection. The game is fully playable without signing in. To view them, open the endings tab (結局收藏) on the home screen and tap 查看 Game Center 成就.
+- Share: the ending image uses the standard iOS share sheet.
+- Local notifications (opt-in): evening reminders scheduled on the device, can be turned off in Settings. No push server.
+- Read-aloud (optional): uses the device's built-in speech.
+- The system review prompt may appear after finishing a story.
+- No login, server, analytics, payment or AI service is used. Stories, images, audio and videos are bundled in the app. Progress is stored on the device.
 
-5. Regional differences
-None. The app works the same in all regions. The content is in Traditional Chinese.
+5. Regional differences and third-party material
+The app works the same in all regions. Content is in Traditional Chinese. All stories, illustrations, music, sound effects and video clips were created by the developer (some illustrations and trailer footage with generative AI tools).
 
-6. Regulated industry / third-party material
-Not applicable. The app is not in a regulated industry. All stories, illustrations, music, sound effects and video clips are original content created by the developer (some illustrations and trailer footage were made by the developer with generative AI tools); no protected third-party material is used.
-
-—
-本 App 為單機故事解謎遊戲，不需要登入帳號。僅使用 AdMob 獎勵式廣告（看短片換提示、解鎖第柒～拾匣），沒有廣告時一律直接放行。點首頁任一抽屜 → 卡片上的開始按鈕 → 進入故事後按第一顆主按鈕開始；上方工具列有「提示」「音效」「選擇章節」。
+本 App 為單機故事解謎遊戲，不需要登入帳號。僅使用 AdMob 獎勵式廣告（換提示、解鎖第柒～拾肆匣），沒有廣告時一律直接放行。

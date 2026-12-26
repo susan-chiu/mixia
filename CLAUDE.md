@@ -12,7 +12,7 @@
 
 ```
 web/            App 的全部內容（會被 prepare_www.py 複製成 www/）
-  index.html    首頁。十個抽屜、結局圖鑑、死亡圖鑑。注意：這是「片段」不是完整網頁，
+  index.html    首頁。十四個抽屜、結局圖鑑、死亡圖鑑。注意：這是「片段」不是完整網頁，
                 prepare_www.py 會幫它包上 <html><head>
   trailers.js   每個故事的封面、預告片分鏡、集數資料（DATA 物件）
   g/*.html      十個故事，每個都是獨立的單檔 HTML，自帶劇本與解謎邏輯
@@ -50,7 +50,7 @@ store/          上架文案、審查備註、截圖
 - 新機制：限時選擇選錯或超時，同伴會消失（S.ch.lost_xxx），影響三種結局；台詞可用 `unless:'lost_xx'`／`when:'lost_xx'`
 - 圖：art.js 已登記（背景、頭像、6 張照片）；驚嚇圖放在 v/art/{id}_scare.jpg；沒有 mp4 預告片，首頁用 trailers.js 的分鏡預告（圖片當背景）
 - 劇本設定在 Claude Docs「謎匣恐怖劇本：第七節課・紅線・夜班」
-- Game Center 沒有加這三個故事的成就
+- 這四個故事的 Game Center 成就：程式與圖已備好，1.3 才上（store/gamecenter.md）
 
 ---
 
@@ -159,9 +159,15 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
 
 - 1.0：已上架
 - 1.1（build 4）：已上架，含 AdMob 獎勵式廣告、ATT；App Store Connect 的「App 隱私權」已宣告追蹤
-- 1.2：開發中。新封面 9 張、驚嚇圖 6 張、貳參伍陸柒捌六支預告片與驚嚇音效、iOS 15 最低版本
+- 1.2（build 12）：**2026-12-26 送審，等待審查，通過後自動上架**。十四個故事、17 個 Game Center 成就、8 張新截圖、行銷 URL（給 AdMob 驗證 app-ads.txt）；中國大陸兩份聲明都答「否」並保留供應。內容：新封面 9 張、驚嚇圖 6 張、貳參伍陸柒捌六支預告片與驚嚇音效、iOS 15 最低版本
 
-## 待辦（1.2）
+## 待辦（1.3）
+
+- App Store Connect 建 5 個新成就（store/gamecenter.md「下一版」那節），再升 MARKETING_VERSION 到 1.3 建版
+- 1.2 上架後等 24 小時以上，AdMob 按「檢查更新」確認 app-ads.txt 驗證通過（iOS 靠版本頁的「行銷 URL」，已上架版本不能改，只能跟新版本送）
+- build 含 Game Center 授權，版本頁一定要勾 Game Center 才能送審
+
+## 1.2 紀錄（已送審）
 
 - 預告片壓縮：960×540、x264 CRF 28 preset slow、AAC 96k（12/05 起，比 CRF 25 小約 35%，畫質看不出差別）
 - 已加入：陸 `seventh`、柒 `nightmare`、捌 `haunt`（2026-12-03）、玖 `loop`（12-05 補齊 6 段）、肆 `wonders`（12-06 補齊 6 段，42 秒）、拾 `eighth`（12-07 六段，39 秒；鏡頭 6 手掌貼窗還沒生，到了再換結尾），皆 16:9 橫式 960×540
@@ -175,8 +181,8 @@ App Store Connect 的「已可發佈」是 Ready for Distribution，代表**已�
   素材收齊後再一起建 1.2（Susan 12/05 決定）。
 - Susan 用 Google Flow 生成，提示詞在 Claude Docs「謎匣 預告片 Google Flow 提示詞」
 - 有一個排程每隔一天中午 12:10 會產出下一個故事的提示詞
-- 1.2 送審時：描述改用 store/listing.md 新版（拿掉「沒有廣告」，1.1 線上版還寫著）、貼 1.2 更新內容、審查備註用 store/review_notes.txt；截圖等素材到齊後重拍
+- （已完成）1.2 送審時：描述改用 store/listing.md 新版（拿掉「沒有廣告」，1.1 線上版還寫著）、貼 1.2 更新內容、審查備註用 store/review_notes.txt；截圖等素材到齊後重拍
 - 12/06 新功能：首頁「繼續上次的故事」（mixia_last）、結局圖鑑「看線索」（index.html ENDING_CLUES）、晚上提醒、Game Center 成就、破關評分、對話紀錄＋自動播放＋語音朗讀（reader.js，TextToSpeech 外掛，mixia_tts）、我的紀錄（stats.js）
-- Game Center 送審前要做：App Store Connect 建 17 個成就（store/gamecenter.md）、1.2 版本頁打開 Game Center 並加入成就。
+- （已完成）Game Center 送審前要做：App Store Connect 建 17 個成就（store/gamecenter.md）、1.2 版本頁打開 Game Center 並加入成就。
   Swift 只能在 Codemagic 編譯驗證；第一次建 1.2 時注意 GameCenterPlugin.swift 與 entitlements 簽章有沒有錯
 - 素材到齊後：建 1.2 → TestFlight → Susan 試裝 → 她說「送」才送審

@@ -10,6 +10,8 @@
   if (!GC) return;
 
   var IDS = ['1996', 'yunding', 'metro', 'wonders', 'live', 'seventh', 'nightmare', 'haunt', 'loop', 'eighth'];
+  // 第拾壹匣起的故事（1.3 起）。IDS 維持前十個：mixia_all_ten、mixia_endings_all 等成就的說明都寫「第壹到第拾匣」，不要改範圍
+  var NEW_IDS = ['lastclass', 'redline', 'nightshift', 'narrator'];
   var ENDS = {
     '1996': ['重逢', '訊號'], yunding: ['全員生還', '新的守夜人', '獨自逃出', '守夜人的名字'],
     metro: ['末班車上的朋友', '各自的終點', '名偵探'], wonders: ['真相大白', '我們的秘密', '怪談社王牌'],
@@ -30,7 +32,10 @@
     var cleared = IDS.filter(function (id) { return (e[id] || []).length; });
     if (cleared.length) out.push('mixia_first_ending');
     cleared.forEach(function (id) { out.push('mixia_clear_' + id); });
+    var clearedNew = NEW_IDS.filter(function (id) { return (e[id] || []).length; });
+    clearedNew.forEach(function (id) { out.push('mixia_clear_' + id); });
     if (cleared.length === IDS.length) out.push('mixia_all_ten');
+    if (cleared.length === IDS.length && clearedNew.length === NEW_IDS.length) out.push('mixia_all_fourteen');
     var hid = Object.keys(HIDDEN).filter(function (id) { return has(id, HIDDEN[id]); });
     if (hid.length) out.push('mixia_hidden_first');
     if (hid.length === Object.keys(HIDDEN).length) out.push('mixia_hidden_all');
