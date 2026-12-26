@@ -8,7 +8,7 @@ App 離線時也會顯示原本的恐怖字體，而且不用連 Google Fonts。
   python3 scripts/build_fonts.py node_modules/@fontsource
 新增故事或改文字後重跑一次，再 commit web/fonts/。
 """
-import glob, os, shutil, sys, tempfile
+import glob, os, re, shutil, sys, tempfile
 from fontTools.ttLib import TTFont
 from fontTools import subset
 from fontTools.merge import Merger
@@ -26,7 +26,9 @@ FACES = [('Noto Sans TC', 'noto-sans-tc', [400, 500, 700, 900]),
 used = set()
 for p in glob.glob(os.path.join(WEB, '**', '*.*'), recursive=True) + glob.glob(os.path.join(ROOT, 'app', '*.js')):
     if p.endswith(('.html', '.js')) and os.sep + 'fonts' + os.sep not in p:
-        used.update(ord(c) for c in open(p, encoding='utf8').read())
+        txt = open(p, encoding='utf8').read()
+        used.update(ord(c) for c in txt)
+        used.update(int(h, 16) for h in re.findall(r'\\u([0-9a-fA-F]{4})', txt))  # trailers.js 用 \\u 跳脫的字
 used |= set(range(0x20, 0x7f))  # 英數字一律保留
 
 if os.path.exists(OUT):
